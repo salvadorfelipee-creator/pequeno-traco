@@ -1178,7 +1178,7 @@
     @media print {
       @page { size: A4 portrait; margin: 14mm; }
       body { background: #FFFFFF !important; }
-      .topbar, #view-home, .studio-topbar, .tools-card, .studio-actions, .studio-upsell, .zoom-pill, .ref-float, .toast, .site-footer, .brush-cursor, .layer-confetti {
+      .modal-backdrop, .topbar, #view-home, .studio-topbar, .tools-card, .studio-actions, .studio-upsell, .zoom-pill, .ref-float, .toast, .site-footer, .brush-cursor, .layer-confetti {
         display: none !important;
       }
       #view-studio { display: block !important; }
@@ -1199,6 +1199,347 @@
       .canvas-viewport { border: 2px solid #23201D !important; border-radius: 10px; }
       .canvas-zoom-inner { transform: none !important; }
     }
+
+    /* v2: Free badge & semi-visible locked cards */
+    .card-badge--free {
+      background: var(--sage);
+      box-shadow: 0 2px 8px rgba(62, 115, 78, 0.35);
+    }
+
+    .draw-card.locked .card-media svg,
+    .draw-card.locked .card-media img {
+      filter: blur(2.6px) saturate(0.85);
+      opacity: 0.56;
+      transform: scale(1.02);
+    }
+    .draw-card.locked:hover .card-media svg,
+    .draw-card.locked:hover .card-media img {
+      filter: blur(1.8px) saturate(0.95);
+      opacity: 0.68;
+      transform: scale(1.04);
+    }
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: rgba(250, 246, 238, 0.24);
+      pointer-events: none;
+    }
+    .lock-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFF9E6;
+      border: 2px solid var(--amber);
+      color: #8A5A00;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 16px rgba(35, 32, 29, 0.16);
+    }
+    .lock-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(35, 32, 29, 0.86);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .vip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: var(--radius-pill);
+      padding: 7px 14px;
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid rgba(62, 115, 78, 0.28);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .member-link {
+      border: none;
+      background: transparent;
+      color: var(--sky);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+    .member-link:hover { color: #1C5270; }
+
+    /* v2: Always-visible Colored Reference Card inside sidebar */
+    .ref-card-side {
+      background: #FFFDF8;
+      border: 2px solid #F1D388;
+      border-radius: 14px;
+      padding: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ref-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .ref-zoom-btn {
+      border: 1px solid rgba(35, 32, 29, 0.12);
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: var(--radius-pill);
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+    .ref-zoom-btn:hover { background: var(--surface-warm); }
+    .ref-card-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 152px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      border: 1px solid rgba(35, 32, 29, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+    .ref-card-frame img,
+    .ref-card-frame svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .ref-card-caption {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    /* Compact desktop sidebar so ref + tools + 48 colors fit comfortably in 1440x900 */
+    .tools-card { gap: 11px !important; padding: 12px !important; }
+    .tools-controls-wrap { display: flex; flex-direction: column; gap: 11px; }
+    .panel-label { margin-bottom: 6px !important; }
+    .palette-grid { gap: 5px !important; }
+
+    /* Unlock & Reference Lightbox Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(24, 21, 18, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      background: #FFFDF9;
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(35, 32, 29, 0.08);
+      max-height: 92dvh;
+      overflow-y: auto;
+    }
+    .modal-card--wide { max-width: 760px; }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(35, 32, 29, 0.12);
+      background: var(--surface);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .modal-close:hover { background: var(--surface-warm); }
+
+    .unlock-preview {
+      position: relative;
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--amber);
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+    }
+    .unlock-preview.is-blurred svg,
+    .unlock-preview.is-blurred img {
+      filter: blur(2.4px);
+      opacity: 0.7;
+    }
+    .unlock-preview svg,
+    .unlock-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .unlock-preview .lock-circle {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 8px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.45rem;
+      line-height: 1.18;
+      text-align: center;
+      padding-right: 12px;
+      padding-left: 12px;
+    }
+    .modal-sub {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .modal-list {
+      list-style: none;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg);
+      display: grid;
+      gap: 9px;
+      font-size: 0.89rem;
+    }
+    .modal-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .modal-list .ico { color: var(--sage); margin-top: 2px; }
+
+    .unlock-cta { width: 100%; justify-content: center; }
+
+    .code-toggle-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+    .code-form {
+      display: none;
+      margin-top: 10px;
+      gap: 8px;
+      align-items: center;
+    }
+    .code-form.open { display: flex; }
+    .code-input {
+      flex: 1;
+      height: 40px;
+      border: 1px solid rgba(35, 32, 29, 0.2);
+      border-radius: var(--radius-pill);
+      padding: 0 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .code-err {
+      margin: 6px 0 0;
+      font-size: 0.8rem;
+      color: #B42318;
+      font-weight: 600;
+      min-height: 1.1em;
+    }
+
+    .ref-modal-body {
+      margin-top: 10px;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1px solid rgba(35, 32, 29, 0.1);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ref-modal-body img,
+    .ref-modal-body svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Fix tablet / split-screen medium viewport (750px - 1024px) */
+    @media (max-width: 1024px) {
+      .tools-card {
+        display: grid !important;
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 16px !important;
+        align-items: start;
+      }
+      .ref-card-frame { max-height: 160px; }
+      .palette-grid {
+        grid-template-columns: repeat(12, minmax(22px, 34px)) !important;
+        gap: 6px !important;
+        justify-content: start;
+      }
+      .swatch { width: 100%; max-width: 34px; }
+    }
+
+    @media (max-width: 640px) {
+      .tools-card {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+      }
+      .ref-card-frame { max-height: 140px; }
+      .palette-grid {
+        grid-template-columns: repeat(8, minmax(26px, 36px)) !important;
+        justify-content: center;
+      }
+      .swatch { max-width: 36px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1226,9 +1567,14 @@
         <button class="nav-link" type="button" data-go="galeria">Desenhos</button>
         <a class="nav-link" href="#hq-caramelo" data-go="hq">HQ Caramelo</a>
         <a class="nav-link" href="#kit-completo" data-go="kit">Kit 40 Págs</a>
-        <a class="btn btn-primary btn-sm" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+        <button type="button" class="member-link" id="headerMemberBtn">Já sou cliente</button>
+        <a class="btn btn-primary btn-sm" id="headerCtaBtn" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
           Kit R$ 19,90
         </a>
+        <span class="vip-pill view-hidden" id="headerVipPill">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          Acesso Total
+        </span>
       </nav>
     </div>
   </header>
@@ -1236,8 +1582,8 @@
   <!-- VIEW 1: HOME PORTAL -->
   <main id="view-home">
     <section class="container hero-compact" id="galeria">
-      <h1>Desenhos para Colorir Online Grátis</h1>
-      <p>Escolha um desenho e comece a pintar agora — zero anúncios, sem cadastro, no celular, tablet ou PC.</p>
+      <h1>Desenhos para Colorir Online e Imprimir</h1>
+      <p>Teste 5 desenhos grátis com referência colorida ou desbloqueie todos os 23 desenhos + PDFs A4 em alta definição.</p>
 
       <div class="cat-bar" id="catBar" role="tablist" aria-label="Categorias de desenhos"></div>
     </section>
@@ -1283,7 +1629,7 @@
           <ul class="check-list">
             <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>40 páginas imprimíveis</strong> (Animais, Alfabeto A–Z, Números 1–10 e Formas) com <strong>Guia de Cores</strong></span></li>
             <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Bônus HQ Caramelo (16 págs):</strong> história completa em quadrinhos para ler e colorir</span></li>
-            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Ateliê Interativo Online</strong> vitalício, zero anúncios e sem instalar nada</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Acesso Total ao Ateliê Online:</strong> todos os 23 desenhos (inclui os 8 capítulos do Caramelo) + impressão A4 liberada</span></li>
             <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Amostra de 8 págs + Garantia de 7 dias</strong> • Pix, Cartão ou Apple Pay</span></li>
           </ul>
           <div class="cta-row">
@@ -1381,16 +1727,7 @@
               </button>
             </div>
 
-            <div class="ref-float" id="refFloat">
-              <div class="ref-float-head">
-                <span>Guia de Cores</span>
-                <button type="button" class="ref-close" id="refCloseBtn" aria-label="Fechar guia">
-                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
-                </button>
-              </div>
-              <div class="ref-preview" id="refPreview"></div>
-              <div class="ref-note">Inspire-se ou invente!</div>
-            </div>
+
           </div>
 
           <div class="studio-actions">
@@ -1425,7 +1762,19 @@
           </div>
         </div>
 
-        <aside class="tools-card" aria-label="Ferramentas de pintura">
+        <aside class="tools-card" aria-label="Referência e ferramentas de pintura">
+          <div class="ref-card-side" id="refCardSide">
+            <div class="ref-card-head">
+              <span>Referência Colorida</span>
+              <button type="button" class="ref-zoom-btn" id="refExpandBtn" title="Ampliar referência">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+                Ampliar
+              </button>
+            </div>
+            <div class="ref-card-frame" id="refCardFrame" title="Clique para ampliar a referência"></div>
+            <div class="ref-card-caption">Use como guia ou invente suas cores!</div>
+          </div>
+          <div class="tools-controls-wrap">
           <div>
             <div class="panel-label"><span>Ferramenta</span></div>
             <div class="tools-grid" id="toolsGrid">
@@ -1483,6 +1832,7 @@
             </div>
             <div class="palette-grid" id="paletteGrid"></div>
           </div>
+          </div>
         </aside>
       </div>
 
@@ -1502,9 +1852,50 @@
         <img src="img/logo.png" alt="Pequeno Traço" />
         <span>Pequeno Traço — Ateliê Infantil</span>
       </div>
-      <div>100% Sem Anúncios • Seguro para Crianças • Suporte: <a href="mailto:salvador.felipee6@gmail.com">salvador.felipee6@gmail.com</a></div>
+      <div><button type="button" class="member-link" id="footerMemberBtn">Já comprei? Desbloquear acesso</button> • 100% Sem Anúncios • Suporte: <a href="mailto:salvador.felipee6@gmail.com">salvador.felipee6@gmail.com</a></div>
     </div>
   </footer>
+
+
+  <!-- Unlock / Offer Modal -->
+  <div class="modal-backdrop" id="unlockModal" role="dialog" aria-modal="true" aria-labelledby="unlockTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="unlockCloseBtn" aria-label="Fechar">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <div class="unlock-preview is-blurred" id="unlockPreview"></div>
+      <h3 id="unlockTitle">Desbloqueie Todos os 23 Desenhos + PDFs para Imprimir</h3>
+      <p class="modal-sub" id="unlockSub">Pinte sem limites na tela e imprima em casa com alta definição (300 DPI) longe das telas.</p>
+      <ul class="modal-list">
+        <li><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Kit 40 Páginas em PDF A4 (300 DPI)</strong> com Guia de Cores em cada folha</span></li>
+        <li><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>HQ Completa "Caramelo: O Herói Sem Pedigree" (16 págs PDF)</strong> — 8 capítulos + Certificado</span></li>
+        <li><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Acesso Total Online:</strong> todos os 23 desenhos + impressão A4 liberada na hora</span></li>
+      </ul>
+      <a class="btn btn-primary btn-lg unlock-cta" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+        Quero o Kit + Acesso Total — R$ 19,90
+      </a>
+      <div class="code-toggle-wrap">
+        <button type="button" class="member-link" id="toggleCodeBtn">Já comprei? Inserir código de acesso</button>
+        <form class="code-form" id="codeForm">
+          <input type="text" class="code-input" id="codeInput" placeholder="Ex.: PT2026VIP" autocomplete="off" />
+          <button type="submit" class="btn btn-sage btn-sm">Liberar</button>
+        </form>
+        <p class="code-err" id="codeErr"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zoomed Reference Lightbox -->
+  <div class="modal-backdrop" id="refModal" role="dialog" aria-modal="true" aria-labelledby="refModalTitle">
+    <div class="modal-card modal-card--wide">
+      <button type="button" class="modal-close" id="refModalCloseBtn" aria-label="Fechar referência">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="refModalTitle">Referência Colorida</h3>
+      <p class="modal-sub">Use como inspiração para escolher as cores — ou invente sua própria versão!</p>
+      <div class="ref-modal-body" id="refModalBody"></div>
+    </div>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -1538,21 +1929,166 @@
       'Favoritos':   { color: '#C85A77' }
     };
 
+    const SVG_REF_COLORS = {
+      'leao': [
+        '#E8F4FC', '#8FD16A', '#FFD43B', '#FFFFFF',
+        '#E5A424', '#FFE3B0', 'none', '#A46534',
+        '#D99B38', '#D99B38', '#C97B2B', '#E5A424',
+        '#E5A424', '#F8D486', '#8C4E27',
+        '#FF85A1', '#FF85A1', '#FF85A1', '#FF85A1', '#FFD43B',
+        '#74C0FC', '#74C0FC', '#74C0FC', '#74C0FC', '#FFD43B'
+      ],
+      'dino': [
+        '#E6F4FC', '#86C969', '#8C6248', '#D95D39', '#FF9F1C', '#FFFFFF',
+        '#51A85F', '#D8F5A2', '#FFD43B', '#FF85A1', '#66D9E8'
+      ],
+      'foguete': [
+        '#1D2B53', '#F59F00', 'none',
+        '#FFE066', '#FFD43B', '#FFE066', '#FFD43B',
+        '#F1F3F5', '#D95D39', '#748FFC', '#A5D8FF',
+        '#D95D39', '#D95D39', '#495057', '#FF6B35', '#FFD43B'
+      ],
+      'baleia': [
+        '#D8F3FF', '#339AF0', '#A5D8FF', '#A5D8FF',
+        '#E7F5FF', '#E7F5FF', '#E7F5FF',
+        '#1C7ED6', '#D0EBFF', '#1864AB',
+        '#FF9F1C', '#FF6B35', '#FFC078', '#F08C00'
+      ],
+      'borboleta': [
+        '#F2FBF0', '#FF85A1', '#FF85A1', '#9775FA', '#9775FA',
+        '#FFD43B', '#FFD43B', '#66D9E8', '#66D9E8',
+        '#6F4E37', '#A46534', '#FF85A1', '#FF85A1'
+      ],
+      'castelo': [
+        '#E6F4FC', '#FF6B6B', '#FFD43B', '#66D9E8', '#74C67A',
+        '#F8F0E3', '#EDE0D4', '#EDE0D4', '#F8F0E3',
+        '#C85A77', '#C85A77', '#7A63B5',
+        '#FFD43B', '#D95D39', '#FFD43B',
+        '#8D5B4C', '#A5D8FF', '#A5D8FF', '#FFD43B'
+      ],
+      'trem': [
+        '#E8F4FC', '#FFD43B', '#E9ECEF', '#DEE2E6', '#F1F3F5',
+        '#2B749B', '#A5D8FF', '#D95D39', '#495057',
+        '#3E734E', '#A5D8FF', '#D95D39', '#E5A424', '#495057', '#C92A2A',
+        '#343A40', '#343A40', '#343A40', '#343A40', '#343A40'
+      ],
+      'letra-a': [
+        '#FFF8E7', '#D95D39',
+        '#D0EBFF', '#D0EBFF', '#FFD43B', '#23201D', '#23201D',
+        '#FF85A1', '#FF85A1', '#FF85A1', '#FFE066'
+      ],
+      'letra-b': [
+        '#F0F7FC', '#2B749B', '#FF6B6B', '#E03131', '#FFD43B', '#F08C00'
+      ],
+      'num-1': [
+        '#F2F9F3', '#3E734E', 'none', '#51CF66', '#E03131', '#FFC9C9'
+      ],
+      'num-3': [
+        '#EEF2FF', '#7A63B5', '#FFD43B', '#FF9F1C', '#66D9E8'
+      ],
+      'casinha': [
+        '#E6F4FC', '#74C67A', '#FFD43B',
+        '#8D5B4C', '#3E734E', '#8D5B4C', '#2F9E44',
+        '#C49A6C', '#FFF3DF', '#D95D39',
+        '#8D5B4C', '#A5D8FF', '#A5D8FF', '#FFD43B', '#E9D8A6'
+      ]
+    };
+
     const DRAWINGS = [
       // Featured Illustrated HQ Caramelo (raster scanline flood-fill!)
       {
         id: 'caramelo-bairro',
-        name: 'Caramelo no Bairro',
+        name: 'Caramelo • Cap. 1',
         cat: 'HQ Caramelo',
         type: 'raster',
+        free: true,
         accent: '#D97B29',
-        badge: 'Novo • HQ',
+        badge: 'Grátis • Cap. 1',
         src: 'img/desenhos/caramelo-bairro.png',
         ref: 'img/refs/caramelo-bairro.jpg',
         mission: 'Pinte o vira-lata Caramelo em tons dourados e dê cor ao passeio pelo bairro!'
       },
       {
+        id: 'caramelo-cap2',
+        name: 'Caramelo • Cap. 2',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        free: false,
+        accent: '#D97B29',
+        src: 'img/desenhos/caramelo-cap2.png',
+        ref: 'img/refs/caramelo-cap2.jpg',
+        mission: 'Pinte a florzinha e o portão onde Caramelo encontrou Bella pela primeira vez!'
+      },
+      {
+        id: 'caramelo-cap3',
+        name: 'Caramelo • Cap. 3',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        free: false,
+        accent: '#C68642',
+        src: 'img/desenhos/caramelo-cap3.png',
+        ref: 'img/refs/caramelo-cap3.jpg',
+        mission: 'Mesmo atrás do portão, Caramelo não perdeu a doçura. Escolha cores acolhedoras!'
+      },
+      {
+        id: 'caramelo-cap4',
+        name: 'Caramelo • Cap. 4',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        free: false,
+        accent: '#B86B2B',
+        src: 'img/desenhos/caramelo-cap4.png',
+        ref: 'img/refs/caramelo-cap4.jpg',
+        mission: 'Pinte o sábio Capitão Rex e o encontro emocionante no parque!'
+      },
+      {
+        id: 'caramelo-cap5',
+        name: 'Caramelo • Cap. 5',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        free: false,
+        accent: '#2B749B',
+        src: 'img/desenhos/caramelo-cap5.png',
+        ref: 'img/refs/caramelo-cap5.jpg',
+        mission: 'Use tons de azul e cinza para a tempestade e destaque o caramelo da coragem!'
+      },
+      {
+        id: 'caramelo-cap6',
+        name: 'Caramelo • Cap. 6',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        free: false,
+        accent: '#3E734E',
+        src: 'img/desenhos/caramelo-cap6.png',
+        ref: 'img/refs/caramelo-cap6.jpg',
+        mission: 'Pastor, Husky e Caramelo juntos! Pinte cada amigo com suas cores reais!'
+      },
+      {
+        id: 'caramelo-cap7',
+        name: 'Caramelo • Cap. 7',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        free: false,
+        accent: '#D95D39',
+        src: 'img/desenhos/caramelo-cap7.png',
+        ref: 'img/refs/caramelo-cap7.jpg',
+        mission: 'A hora da verdade! Dê vida ao resgate heroico do Caramelo!'
+      },
+      {
+        id: 'caramelo-cap8',
+        name: 'Caramelo • Cap. 8',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        free: false,
+        accent: '#E5A424',
+        src: 'img/desenhos/caramelo-cap8.png',
+        ref: 'img/refs/caramelo-cap8.jpg',
+        mission: 'O final emocionante! Pinte o sol brilhando sobre todos os amigos reunidos!'
+      },
+      {
         id: 'leao',
+        free: true,
+        badge: 'Grátis',
         name: 'Leãozinho do Sol',
         cat: 'Animais',
         type: 'svg',
@@ -1604,6 +2140,8 @@
       },
       {
         id: 'dino',
+        free: true,
+        badge: 'Grátis',
         name: 'Dinossauro Dino',
         cat: 'Animais',
         type: 'svg',
@@ -1811,6 +2349,8 @@
       },
       {
         id: 'letra-a',
+        free: true,
+        badge: 'Grátis',
         name: 'Letra A — Abelha',
         cat: 'Alfabeto',
         type: 'svg',
@@ -1854,6 +2394,8 @@
       },
       {
         id: 'num-1',
+        free: true,
+        badge: 'Grátis',
         name: 'Número 1 — Maçã',
         cat: 'Números',
         type: 'svg',
@@ -1913,8 +2455,23 @@
 
     const CATS = ['Todos', 'Animais', 'HQ Caramelo', 'Fantasia', 'Alfabeto', 'Números', 'Favoritos'];
     const FAVORITES_KEY = 'pt_favoritos_v1';
+    const VIP_KEY = 'pt_vip_access';
+    const VIP_CODE = 'PT2026VIP';
     const CANVAS_W = 800;
     const CANVAS_H = 600;
+
+    function checkInitialVip() {
+      try {
+        const qp = (new URLSearchParams(location.search).get('acesso') || '').trim().toUpperCase();
+        if (qp === VIP_CODE) {
+          localStorage.setItem(VIP_KEY, VIP_CODE);
+          return true;
+        }
+        return (localStorage.getItem(VIP_KEY) || '').toUpperCase() === VIP_CODE;
+      } catch {
+        return false;
+      }
+    }
 
     function loadFavs() {
       try { return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]')); }
@@ -1925,6 +2482,7 @@
     }
 
     const state = {
+      unlocked: checkInitialVip(),
       cat: 'Todos',
       query: '',
       favs: loadFavs(),
@@ -2007,6 +2565,89 @@
       });
     }
 
+
+    function buildColoredRefHtml(d) {
+      if (d.type === 'raster') {
+        return `<img src="${d.ref || d.src}" alt="Referência colorida de ${d.name}" />`;
+      }
+      const colors = SVG_REF_COLORS[d.id];
+      if (!colors) return d.svg;
+      const tmp = document.createElement('div');
+      tmp.innerHTML = d.svg;
+      const els = tmp.querySelectorAll('[data-fill]');
+      els.forEach((el, idx) => {
+        if (colors[idx] && colors[idx] !== 'none') {
+          el.setAttribute('fill', colors[idx]);
+        }
+      });
+      return tmp.innerHTML;
+    }
+
+    function isDrawingLocked(d) {
+      return !state.unlocked && !d.free;
+    }
+
+    function syncVipUi() {
+      document.body.classList.toggle('is-vip', state.unlocked);
+      $('headerCtaBtn')?.classList.toggle('view-hidden', state.unlocked);
+      $('headerMemberBtn')?.classList.toggle('view-hidden', state.unlocked);
+      $('headerVipPill')?.classList.toggle('view-hidden', !state.unlocked);
+      $('footerMemberBtn')?.classList.toggle('view-hidden', state.unlocked);
+      document.querySelector('.studio-upsell')?.classList.toggle('view-hidden', state.unlocked);
+    }
+
+    function openUnlockModal(drawingOrNull, reason = 'card') {
+      const modal = $('unlockModal');
+      const preview = $('unlockPreview');
+      const title = $('unlockTitle');
+      const sub = $('unlockSub');
+      $('codeErr').textContent = '';
+
+      const lockSvg = '<span class="lock-circle"><svg class="ico ico-lg" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>';
+
+      if (reason === 'member') {
+        preview.classList.remove('is-blurred');
+        preview.innerHTML = '<img src="img/mockup-kit.jpg" alt="Kit Pequeno Traço" />';
+        title.textContent = 'Acessar Todos os 23 Desenhos';
+        sub.textContent = 'Se você já comprou na Kiwify, digite seu código abaixo para liberar o acesso total neste dispositivo.';
+        $('codeForm').classList.add('open');
+      } else if (reason === 'print') {
+        preview.classList.remove('is-blurred');
+        preview.innerHTML = '<img src="img/mockup-kit.jpg" alt="Kit A4 300 DPI" />';
+        title.textContent = 'Imprima em Alta Definição (300 DPI)';
+        sub.textContent = 'Leve o Kit Completo com 40 págs A4 + HQ do Caramelo (16 págs) e libere a impressão direta e todos os 23 desenhos!';
+        $('codeForm').classList.remove('open');
+      } else if (drawingOrNull) {
+        preview.classList.add('is-blurred');
+        const inner = drawingOrNull.type === 'svg'
+          ? buildColoredRefHtml(drawingOrNull)
+          : `<img src="${drawingOrNull.ref || drawingOrNull.src}" alt="${drawingOrNull.name}" />`;
+        preview.innerHTML = inner + lockSvg;
+        title.textContent = `Desbloqueie: ${drawingOrNull.name}`;
+        sub.textContent = 'Garanta o Kit PDF para imprimir (40 págs + HQ do Caramelo) e desbloqueie todos os 23 desenhos online agora mesmo!';
+        $('codeForm').classList.remove('open');
+      } else {
+        preview.classList.remove('is-blurred');
+        preview.innerHTML = '<img src="img/mockup-kit.jpg" alt="Kit Completo" />';
+        title.textContent = 'Desbloqueie Todos os 23 Desenhos + PDFs';
+        sub.textContent = 'Pinte sem limites na tela e imprima em casa em alta definição (300 DPI).';
+        $('codeForm').classList.remove('open');
+      }
+      modal.classList.add('open');
+      chime(420, 0.06);
+    }
+
+    function closeUnlockModal() { $('unlockModal').classList.remove('open'); }
+
+    function openRefModal() {
+      if (!state.drawing) return;
+      $('refModalTitle').textContent = `Referência Colorida — ${state.drawing.name}`;
+      $('refModalBody').innerHTML = buildColoredRefHtml(state.drawing);
+      $('refModal').classList.add('open');
+      chime(560, 0.05);
+    }
+    function closeRefModal() { $('refModal').classList.remove('open'); }
+
     function renderCats() {
       catBar.innerHTML = '';
       CATS.forEach(cat => {
@@ -2063,40 +2704,62 @@
         card.setAttribute('tabindex', '0');
         card.setAttribute('aria-label', `Colorir ${d.name}`);
 
+        const locked = isDrawingLocked(d);
+        if (locked) card.classList.add('locked');
+
         const isFav = state.favs.has(d.id);
         const media = d.type === 'svg'
           ? d.svg
           : `<img src="${d.src}" alt="${d.name}" loading="lazy" />`;
-        const badge = d.badge ? `<span class="card-badge">${d.badge}</span>` : '';
+        const badge = (!locked && !state.unlocked && d.badge)
+          ? `<span class="card-badge card-badge--free">${d.badge}</span>`
+          : '';
+        const lockOverlay = locked
+          ? `<div class="lock-overlay">
+               <span class="lock-circle"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>
+               <span class="lock-pill">Exclusivo do Kit</span>
+             </div>`
+          : '';
+        const favHtml = locked
+          ? ''
+          : `<button type="button" class="fav-btn ${isFav ? 'active' : ''}" aria-label="${isFav ? 'Remover dos favoritos' : 'Favoritar'}">
+               <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
+             </button>`;
+        const footerCta = locked
+          ? `<span class="card-cta"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Liberar</span>`
+          : `<span class="card-cta">Pintar <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>`;
 
+        card.setAttribute('aria-label', locked ? `Desbloquear ${d.name}` : `Colorir ${d.name}`);
         card.innerHTML = `
           <div class="card-media">
             ${badge}
-            <button type="button" class="fav-btn ${isFav ? 'active' : ''}" aria-label="${isFav ? 'Remover dos favoritos' : 'Favoritar'}">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
-            </button>
+            ${favHtml}
+            ${lockOverlay}
             ${media}
           </div>
           <div class="card-footer">
             <span class="card-title">${d.name}</span>
-            <span class="card-cta">Pintar <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+            ${footerCta}
           </div>
         `;
 
         const favBtn = card.querySelector('.fav-btn');
-        favBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (state.favs.has(d.id)) state.favs.delete(d.id);
-          else state.favs.add(d.id);
-          saveFavs();
-          renderCats();
-          renderCards();
-          chime(state.favs.has(d.id) ? 680 : 380, 0.06);
-        });
+        if (favBtn) {
+          favBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (state.favs.has(d.id)) state.favs.delete(d.id);
+            else state.favs.add(d.id);
+            saveFavs();
+            renderCats();
+            renderCards();
+            chime(state.favs.has(d.id) ? 680 : 380, 0.06);
+          });
+        }
 
-        card.addEventListener('click', () => openStudio(d.id));
+        const handleOpen = () => locked ? openUnlockModal(d, 'card') : openStudio(d.id);
+        card.addEventListener('click', handleOpen);
         card.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStudio(d.id); }
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleOpen(); }
         });
         cardsGrid.appendChild(card);
       });
@@ -2124,6 +2787,7 @@
     // Studio Open / Close
     function openStudio(id, pushHash = true) {
       const d = DRAWINGS.find(x => x.id === id) || DRAWINGS[0];
+      if (isDrawingLocked(d)) { openUnlockModal(d, 'card'); return; }
       state.drawing = d;
       state.undoStack = [];
       state.redoStack = [];
@@ -2142,15 +2806,8 @@
       $('studioCatTag').style.background = d.accent;
       $('studioMission').textContent = d.mission;
 
-      // Prepare Reference Card ("Guia de Cores")
-      const refPreview = $('refPreview');
-      if (d.ref) {
-        refPreview.innerHTML = `<img src="${d.ref}" alt="Guia de cores de ${d.name}" />`;
-      } else if (d.type === 'svg') {
-        refPreview.innerHTML = d.svg;
-      } else {
-        refPreview.innerHTML = `<img src="${d.src}" alt="${d.name}" />`;
-      }
+      // Always-visible Colored Reference Card in sidebar
+      $('refCardFrame').innerHTML = buildColoredRefHtml(d);
 
       // Reset layers
       pctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
@@ -2184,7 +2841,6 @@
     function closeStudio(scrollTop = true) {
       viewStudio.classList.add('view-hidden');
       viewHome.classList.remove('view-hidden');
-      $('refFloat').classList.remove('open');
       brushCursor.classList.remove('visible');
       try { history.replaceState(null, '', '#inicio'); } catch {}
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2617,9 +3273,43 @@
     $('zoomInBtn').onclick = () => { state.zoom = Math.min(2, +(state.zoom + 0.25).toFixed(2)); applyZoom(); };
     $('zoomOutBtn').onclick = () => { state.zoom = Math.max(1, +(state.zoom - 0.25).toFixed(2)); applyZoom(); };
 
-    // Reference Guide Toggle
-    $('refToggleBtn').onclick = () => { $('refFloat').classList.toggle('open'); chime(540, 0.05); };
-    $('refCloseBtn').onclick = () => { $('refFloat').classList.remove('open'); };
+    // Reference Guide Lightbox
+    $('refToggleBtn').onclick = openRefModal;
+    $('refExpandBtn').onclick = openRefModal;
+    $('refCardFrame').onclick = openRefModal;
+    $('refModalCloseBtn').onclick = closeRefModal;
+    $('refModal').addEventListener('click', (e) => { if (e.target.id === 'refModal') closeRefModal(); });
+
+    // Unlock Modal & Member VIP Code
+    $('unlockCloseBtn').onclick = closeUnlockModal;
+    $('unlockModal').addEventListener('click', (e) => { if (e.target.id === 'unlockModal') closeUnlockModal(); });
+    $('headerMemberBtn').onclick = () => openUnlockModal(null, 'member');
+    $('footerMemberBtn').onclick = () => openUnlockModal(null, 'member');
+    $('toggleCodeBtn').onclick = () => {
+      $('codeForm').classList.toggle('open');
+      if ($('codeForm').classList.contains('open')) $('codeInput').focus();
+    };
+    $('codeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = ($('codeInput').value || '').trim().toUpperCase();
+      if (val === VIP_CODE) {
+        state.unlocked = true;
+        try { localStorage.setItem(VIP_KEY, VIP_CODE); } catch {}
+        closeUnlockModal();
+        syncVipUi();
+        renderCats();
+        renderCards();
+        fireConfetti();
+        showToast('Acesso Total liberado! Todos os 23 desenhos e impressão A4 ativos!');
+        chime(523, 0.1); setTimeout(() => chime(659, 0.1), 100); setTimeout(() => chime(784, 0.18), 200);
+      } else {
+        $('codeErr').textContent = 'Código não encontrado. Confira o código na sua Área de Membros da Kiwify.';
+        chime(240, 0.09);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { closeUnlockModal(); closeRefModal(); }
+    });
 
     // Fullscreen
     $('fullscreenBtn').onclick = () => {
@@ -2638,8 +3328,9 @@
 
     // Prev / Next Drawing
     function stepDrawing(delta) {
-      const idx = DRAWINGS.findIndex(d => d.id === state.drawing.id);
-      const next = DRAWINGS[(idx + delta + DRAWINGS.length) % DRAWINGS.length];
+      const pool = state.unlocked ? DRAWINGS : DRAWINGS.filter(d => d.free);
+      const idx = Math.max(0, pool.findIndex(d => d.id === state.drawing.id));
+      const next = pool[(idx + delta + pool.length) % pool.length];
       openStudio(next.id);
     }
     $('prevBtn').onclick = () => stepDrawing(-1);
@@ -2665,7 +3356,7 @@
     });
 
     // Print A4
-    $('printBtn').onclick = () => { chime(500, 0.05); window.print(); };
+    $('printBtn').onclick = () => { if (!state.unlocked) { openUnlockModal(null, 'print'); return; } chime(500, 0.05); window.print(); };
 
     // Confetti Celebration
     function resizeConfetti() {
@@ -2764,6 +3455,10 @@
     };
 
     // Init & deep-link support
+    syncVipUi();
+    if (state.unlocked && (new URLSearchParams(location.search).get('acesso') || '').toUpperCase() === VIP_CODE) {
+      setTimeout(() => showToast('Acesso Total VIP liberado! Bom divertimento!'), 450);
+    }
     renderCats();
     renderCards();
     renderPalette();
