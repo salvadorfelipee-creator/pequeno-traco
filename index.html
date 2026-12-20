@@ -2005,6 +2005,7 @@
         accent: '#D97B29',
         badge: 'Grátis • Cap. 1',
         src: 'img/desenhos/caramelo-bairro.png',
+        mask: 'img/masks/caramelo-bairro.png',
         ref: 'img/refs/caramelo-bairro.jpg',
         mission: 'Pinte o vira-lata Caramelo em tons dourados e dê cor ao passeio pelo bairro!'
       },
@@ -2016,6 +2017,7 @@
         free: false,
         accent: '#D97B29',
         src: 'img/desenhos/caramelo-cap2.png',
+        mask: 'img/masks/caramelo-cap2.png',
         ref: 'img/refs/caramelo-cap2.jpg',
         mission: 'Pinte a florzinha e o portão onde Caramelo encontrou Bella pela primeira vez!'
       },
@@ -2027,6 +2029,7 @@
         free: false,
         accent: '#C68642',
         src: 'img/desenhos/caramelo-cap3.png',
+        mask: 'img/masks/caramelo-cap3.png',
         ref: 'img/refs/caramelo-cap3.jpg',
         mission: 'Mesmo atrás do portão, Caramelo não perdeu a doçura. Escolha cores acolhedoras!'
       },
@@ -2038,6 +2041,7 @@
         free: false,
         accent: '#B86B2B',
         src: 'img/desenhos/caramelo-cap4.png',
+        mask: 'img/masks/caramelo-cap4.png',
         ref: 'img/refs/caramelo-cap4.jpg',
         mission: 'Pinte o sábio Capitão Rex e o encontro emocionante no parque!'
       },
@@ -2049,6 +2053,7 @@
         free: false,
         accent: '#2B749B',
         src: 'img/desenhos/caramelo-cap5.png',
+        mask: 'img/masks/caramelo-cap5.png',
         ref: 'img/refs/caramelo-cap5.jpg',
         mission: 'Use tons de azul e cinza para a tempestade e destaque o caramelo da coragem!'
       },
@@ -2060,6 +2065,7 @@
         free: false,
         accent: '#3E734E',
         src: 'img/desenhos/caramelo-cap6.png',
+        mask: 'img/masks/caramelo-cap6.png',
         ref: 'img/refs/caramelo-cap6.jpg',
         mission: 'Pastor, Husky e Caramelo juntos! Pinte cada amigo com suas cores reais!'
       },
@@ -2071,6 +2077,7 @@
         free: false,
         accent: '#D95D39',
         src: 'img/desenhos/caramelo-cap7.png',
+        mask: 'img/masks/caramelo-cap7.png',
         ref: 'img/refs/caramelo-cap7.jpg',
         mission: 'A hora da verdade! Dê vida ao resgate heroico do Caramelo!'
       },
@@ -2082,6 +2089,7 @@
         free: false,
         accent: '#E5A424',
         src: 'img/desenhos/caramelo-cap8.png',
+        mask: 'img/masks/caramelo-cap8.png',
         ref: 'img/refs/caramelo-cap8.jpg',
         mission: 'O final emocionante! Pinte o sol brilhando sobre todos os amigos reunidos!'
       },
@@ -2198,6 +2206,7 @@
         type: 'raster',
         accent: '#D95D39',
         src: 'img/desenhos/raposa-floresta.png',
+        mask: 'img/masks/raposa-floresta.png',
         ref: 'img/refs/raposa-floresta.jpg',
         mission: 'Misture laranja, creme e verde-folha para dar vida à raposa amiga!'
       },
@@ -2301,6 +2310,7 @@
         type: 'raster',
         accent: '#2A8282',
         src: 'img/desenhos/elefante-baloes.png',
+        mask: 'img/masks/elefante-baloes.png',
         ref: 'img/refs/elefante-baloes.jpg',
         mission: 'Pinte cada balão de uma cor bem alegre e escolha um tom fofo para o elefantinho!'
       },
@@ -2344,6 +2354,7 @@
         type: 'raster',
         accent: '#7A63B5',
         src: 'img/desenhos/coruja-leitura.png',
+        mask: 'img/masks/coruja-leitura.png',
         ref: 'img/refs/coruja-leitura.jpg',
         mission: 'Escolha cores bem aconchegantes para a coruja sabia e o livro dela!'
       },
@@ -2497,7 +2508,8 @@
       undoStack: [],
       redoStack: [],
       clearArmed: false,
-      rasterMask: null, // Uint8Array(800*600) -> 1 where ink line blocks fill
+      rasterMask: null, // sealed barrier mask (1=blocked)
+      rasterInkMask: null, // visible dark ink mask (1=real black line)
       rasterImg: null
     };
 
@@ -2793,6 +2805,7 @@
       state.redoStack = [];
       state.zoom = 1;
       state.rasterMask = null;
+      state.rasterInkMask = null;
       resetClearButton();
       applyZoom();
       updateHistoryBtns();
@@ -2827,7 +2840,7 @@
         // Fill base canvas pure white
         pctx.fillStyle = '#FFFFFF';
         pctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
-        buildRasterMask(d.src);
+        buildRasterMask(d.src, d.mask);
         setTool(state.tool);
       }
 
@@ -2846,10 +2859,9 @@
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function buildRasterMask(src) {
+    function loadMaskFromUrl(url, threshold, cb) {
       const img = new Image();
       img.onload = () => {
-        state.rasterImg = img;
         const off = document.createElement('canvas');
         off.width = CANVAS_W;
         off.height = CANVAS_H;
@@ -2861,11 +2873,24 @@
         const mask = new Uint8Array(CANVAS_W * CANVAS_H);
         for (let i = 0; i < CANVAS_W * CANVAS_H; i++) {
           const lum = data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114;
-          mask[i] = lum < 190 ? 1 : 0;
+          mask[i] = lum < threshold ? 1 : 0;
         }
-        state.rasterMask = mask;
+        cb(img, mask);
       };
-      img.src = src;
+      img.src = url;
+    }
+
+    function buildRasterMask(src, maskUrl) {
+      loadMaskFromUrl(src, 190, (img, inkMask) => {
+        state.rasterImg = img;
+        state.rasterInkMask = inkMask;
+        if (!maskUrl) state.rasterMask = inkMask;
+      });
+      if (maskUrl) {
+        loadMaskFromUrl(maskUrl, 128, (_, barrierMask) => {
+          state.rasterMask = barrierMask;
+        });
+      }
     }
 
     // Fast non-recursive scanline flood-fill for raster drawings
@@ -2923,12 +2948,13 @@
         }
       }
 
-      // 1px soft bleed into anti-aliased edge so no white halo sits next to outlines
+      // 1px soft bleed ONLY into visible dark ink (never across invisible barrier seams!)
+      const ink = state.rasterInkMask || mask;
       const out = new Uint8ClampedArray(d);
       for (let y = 1; y < CANVAS_H - 1; y++) {
         for (let x = 1; x < CANVAS_W - 1; x++) {
           const p = y * CANVAS_W + x;
-          if (mask[p] === 1 && (visited[p - 1] || visited[p + 1] || visited[p - CANVAS_W] || visited[p + CANVAS_W])) {
+          if (ink[p] === 1 && (visited[p - 1] || visited[p + 1] || visited[p - CANVAS_W] || visited[p + CANVAS_W])) {
             const i = p * 4;
             out[i] = fr; out[i + 1] = fg; out[i + 2] = fb; out[i + 3] = 255;
           }
