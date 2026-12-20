@@ -3,359 +3,2776 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pequeno Traço — Mini-Kit Grátis de Colorir Sem Tela (Educação Infantil)</title>
-  <meta name="description" content="Baixe gratuitamente 8 páginas A4 para colorir e coordenação motora (2 a 7 anos) e teste nosso Ateliê Interativo de Colorir sem anúncios." />
-  <link rel="icon" href="img/logo.png" type="image/png" />
+  <title>Pequeno Traço — Desenhos para Colorir Online Grátis (Sem Anúncios)</title>
+  <meta name="description" content="Pinte 16 desenhos educativos online grátis, 100% sem anúncios e seguro para crianças. Animais, Alfabeto, Números, Fantasia e HQ do Caramelo!" />
+  <link rel="icon" type="image/png" href="img/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Fredoka:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FAF6EE; --surface: #FFFDF9; --soft: #F3EDE0;
-      --ink: #23201D; --muted: #5E574E; --terra: #D95D39;
-      --terra-dark: #C24B28; --sage: #4A7C59; --mustard: #E9B44C;
-      --teal: #2D6A8E; --ring: rgba(35,32,29,0.08);
-      --ease: cubic-bezier(0.32, 0.72, 0, 1);
-    }
-    * { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      overflow-x: hidden; -webkit-font-smoothing: antialiased;
-    }
-    .pt-grain {
-      position: fixed; inset: 0; pointer-events: none; z-index: 50; opacity: 0.03;
-      background-image: radial-gradient(#23201D 0.6px, transparent 0.6px); background-size: 4px 4px;
-    }
-    .pt-wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    .pt-nav {
-      margin: 20px auto 0; width: max-content; max-width: calc(100% - 24px);
-      display: flex; align-items: center; gap: 18px;
-      padding: 8px 10px 8px 12px; border-radius: 999px;
-      background: rgba(255,253,249,0.88); backdrop-filter: blur(18px);
-      border: 1px solid var(--ring); box-shadow: 0 6px 26px rgba(35,32,29,0.05);
-    }
-    .pt-nav-brand {
-      display: flex; align-items: center; gap: 10px;
-      font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.08rem;
-      text-decoration: none; color: var(--ink);
-    }
-    .pt-nav-brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-    .pt-nav-links { display: flex; align-items: center; gap: 12px; }
-    .pt-nav-link { text-decoration: none; color: var(--muted); font-size: 0.84rem; font-weight: 600; }
-    .pt-nav-link:hover { color: var(--ink); }
-    .pt-nav-cta {
-      text-decoration: none; background: var(--terra); color: #FFFDF9;
-      padding: 8px 16px; border-radius: 999px; font-size: 0.82rem; font-weight: 700;
-      transition: transform 0.3s var(--ease), background 0.3s var(--ease);
-    }
-    .pt-nav-cta:hover { background: var(--terra-dark); transform: translateY(-1px); }
-
-    .pt-hero {
-      padding: 64px 0 72px; display: grid; grid-template-columns: 1.12fr 0.88fr;
-      gap: 44px; align-items: center;
-    }
-    .pt-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px;
-      border-radius: 999px; background: rgba(74,124,89,0.1); color: #2E5A3C;
-      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-      margin-bottom: 20px; border: 1px solid rgba(74,124,89,0.18);
-    }
-    h1 {
-      font-family: 'Fraunces', serif; font-size: clamp(2.25rem, 4.5vw, 3.6rem);
-      line-height: 1.07; letter-spacing: -0.025em; margin: 0 0 20px; font-weight: 700;
-    }
-    h1 em { font-style: italic; color: var(--terra); font-weight: 600; }
-    .pt-lead { font-size: 1.06rem; line-height: 1.65; color: var(--muted); margin: 0 0 26px; max-width: 540px; }
-    .pt-checks { list-style: none; padding: 0; margin: 0 0 30px; display: flex; flex-direction: column; gap: 11px; }
-    .pt-checks li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.96rem; line-height: 1.45; }
-    .pt-check-dot {
-      flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%;
-      background: rgba(74,124,89,0.14); color: var(--sage);
-      display: grid; place-items: center; font-size: 0.78rem; font-weight: 700; margin-top: 2px;
-    }
-    .pt-pill-cta {
-      display: inline-flex; align-items: center; justify-content: center; gap: 14px;
-      background: var(--terra); color: #FFFDF9; text-decoration: none;
-      font-weight: 700; font-size: 1rem; padding: 10px 10px 10px 26px;
-      border-radius: 999px; border: none; cursor: pointer; font-family: inherit;
-      box-shadow: 0 14px 32px rgba(217,93,57,0.28);
-      transition: transform 0.35s var(--ease), background 0.35s var(--ease);
-    }
-    .pt-pill-cta:hover { background: var(--terra-dark); transform: translateY(-2px); }
-    .pt-pill-icon {
-      width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.2);
-      display: grid; place-items: center; font-size: 1.1rem;
-    }
-    .pt-micro { font-size: 0.8rem; color: var(--muted); margin-top: 12px; }
-
-    .pt-shell {
-      background: rgba(35,32,29,0.04); border: 1px solid var(--ring);
-      border-radius: 32px; padding: 8px;
-    }
-    .pt-core {
-      background: var(--surface); border-radius: 25px; padding: 22px;
-      box-shadow: 0 22px 54px rgba(35,32,29,0.06), inset 0 1px 1px rgba(255,255,255,0.9);
+      --bg: #FAF6EE;
+      --sky-top: #E6F4FC;
+      --surface: #FFFFFF;
+      --surface-warm: #F4EFE4;
+      --ink: #23201D;
+      --muted: #5A534A;
+      --line: rgba(35, 32, 29, 0.1);
+      --terra: #D95D39;
+      --terra-hover: #BF4B29;
+      --sage: #3E734E;
+      --sage-soft: #EBF4EE;
+      --amber: #E5A424;
+      --sky: #2B749B;
+      --berry: #C85A77;
+      --lavender: #7A63B5;
+      --coral: #E06D53;
+      --teal: #2A8282;
+      --radius-card: 16px;
+      --radius-pill: 999px;
+      --shadow-sm: 0 3px 10px rgba(35, 32, 29, 0.06);
+      --shadow-md: 0 10px 26px rgba(35, 32, 29, 0.09);
+      --shadow-lg: 0 18px 44px rgba(35, 32, 29, 0.12);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Interactive Demo */
-    .pt-demo-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .pt-demo-title { font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.05rem; }
-    .pt-demo-tabs { display: flex; gap: 6px; }
-    .pt-demo-tab {
-      cursor: pointer; border: 1px solid var(--ring); background: var(--bg);
-      border-radius: 999px; padding: 5px 12px; font-family: 'Fredoka', sans-serif;
-      font-size: 0.78rem; font-weight: 600; color: var(--muted);
-    }
-    .pt-demo-tab.active { background: var(--ink); color: #FFFDF9; border-color: var(--ink); }
-    .pt-demo-stage {
-      background: #FFFFFF; border-radius: 18px; border: 1.5px solid rgba(35,32,29,0.09);
-      overflow: hidden; margin-bottom: 12px; aspect-ratio: 4/3;
-    }
-    .pt-demo-stage svg { width: 100%; height: 100%; display: block; }
-    .pt-demo-stage [data-df] { cursor: pointer; }
-    .pt-demo-colors { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .pt-demo-swatches { display: flex; gap: 8px; align-items: center; }
-    .pt-ds {
-      width: 30px; height: 30px; border-radius: 50%; border: 2.5px solid #fff;
-      box-shadow: 0 0 0 1px rgba(35,32,29,0.16); cursor: pointer;
-    }
-    .pt-ds.active { transform: scale(1.16); box-shadow: 0 0 0 2.5px var(--ink); }
-    .pt-demo-hint { font-size: 0.78rem; color: var(--sage); font-weight: 600; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    .pt-section { padding: 72px 0; }
-    .pt-section-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
-    .pt-section-head h2 { font-family: 'Fraunces', serif; font-size: clamp(1.85rem, 3.2vw, 2.55rem); letter-spacing: -0.02em; margin: 0 0 12px; }
-    .pt-section-head p { color: var(--muted); font-size: 1.02rem; line-height: 1.6; margin: 0; }
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(35, 32, 29, 0.22) transparent;
+    }
+    html::-webkit-scrollbar { width: 9px; height: 9px; }
+    html::-webkit-scrollbar-thumb { background: rgba(35, 32, 29, 0.22); border-radius: 999px; border: 2px solid var(--bg); }
 
-    .pt-showcase-img {
-      width: 100%; border-radius: 20px; display: block; max-height: 460px; object-fit: cover;
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--sky-top) 0%, #F2F7F6 260px, var(--bg) 520px);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
-    .pt-bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
-    .pt-bento-card h3 { font-family: 'Fraunces', serif; font-size: 1.25rem; margin: 14px 0 8px; }
-    .pt-bento-card p { font-size: 0.94rem; color: var(--muted); line-height: 1.6; margin: 0; }
-    .pt-num { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; font-family: 'Fraunces', serif; font-weight: 700; font-size: 1.1rem; }
 
-    /* Opt-in Form */
-    .pt-optin-box { max-width: 640px; margin: 0 auto; text-align: center; }
-    .pt-optin-box h2 { font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3vw, 2.4rem); margin: 0 0 10px; }
-    .pt-optin-box p { color: var(--muted); font-size: 0.98rem; line-height: 1.6; margin: 0 0 24px; }
-    .pt-form { display: flex; flex-direction: column; gap: 12px; max-width: 440px; margin: 0 auto; }
-    .pt-input {
-      width: 100%; padding: 14px 18px; border-radius: 14px;
-      border: 1.5px solid rgba(35,32,29,0.14); background: #FFFFFF;
-      font-family: inherit; font-size: 0.98rem; color: var(--ink); outline: none;
-    }
-    .pt-input:focus { border-color: var(--terra); box-shadow: 0 0 0 4px rgba(217,93,57,0.12); }
-    .pt-success {
-      display: none; background: #F1F7F2; border: 1.5px solid var(--sage);
-      border-radius: 16px; padding: 16px; color: #2E5A3C; font-weight: 600; margin-top: 14px;
-    }
-    .pt-footer {
-      text-align: center; padding: 36px 20px 48px; font-size: 0.84rem; color: var(--muted);
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
-    }
-    .pt-footer img { width: 44px; height: 44px; border-radius: 50%; }
+    ::selection { background: #F8D994; color: var(--ink); }
 
-    @media (max-width: 860px) {
-      .pt-hero { grid-template-columns: 1fr; padding: 40px 0 48px; gap: 32px; }
-      .pt-bento { grid-template-columns: 1fr; }
-      .pt-nav-links { display: none; }
+    :focus-visible {
+      outline: 3px solid var(--terra);
+      outline-offset: 2px;
+    }
+
+    button, input, a { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ico-sm { width: 15px; height: 15px; }
+    .ico-lg { width: 20px; height: 20px; }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 4px 18px rgba(35, 32, 29, 0.04);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 70px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .brand img {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+
+    .brand-name {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .safe-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+      margin-left: 4px;
+    }
+
+    .search-wrap .ico {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      border: 1px solid rgba(35, 32, 29, 0.14);
+      border-radius: var(--radius-pill);
+      background: #FAF8F4;
+      color: var(--ink);
+      padding: 0 36px 0 38px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .search-input::placeholder { color: #756C61; }
+    .search-input:focus {
+      outline: none;
+      background: #FFFFFF;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(43, 116, 155, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(35, 32, 29, 0.08);
+      color: var(--ink);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .search-clear.visible { display: flex; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: var(--radius-pill);
+      transition: color 0.2s var(--ease), background 0.2s var(--ease);
+      white-space: nowrap;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+    .nav-link:hover { color: var(--ink); background: var(--surface-warm); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 10px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--terra);
+      color: #FFFFFF;
+      box-shadow: 0 5px 16px rgba(217, 93, 57, 0.28);
+    }
+    .btn-primary:hover { background: var(--terra-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(217, 93, 57, 0.34); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(35, 32, 29, 0.12);
+    }
+    .btn-secondary:hover { background: var(--surface-warm); transform: translateY(-1px); }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(62, 115, 78, 0.24);
+    }
+    .btn-sage:hover { background: #315D3E; transform: translateY(-1px); }
+
+    .btn-sky {
+      background: var(--sky);
+      color: #FFFFFF;
+      box-shadow: 0 5px 14px rgba(43, 116, 155, 0.24);
+    }
+    .btn-sky:hover { background: #215E7E; transform: translateY(-1px); }
+
+    .btn-sm { padding: 7px 13px; font-size: 0.84rem; }
+    .btn-lg { padding: 13px 24px; font-size: 1rem; }
+
+    /* Views */
+    .view-hidden { display: none !important; }
+
+    /* Home Hero (compact so cards sit ABOVE the fold!) */
+    .hero-compact {
+      padding: 26px 0 18px;
+      text-align: center;
+    }
+
+    .hero-compact h1 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .hero-compact p {
+      margin: 8px auto 0;
+      max-width: 78ch;
+      font-size: clamp(0.94rem, 1.35vw, 1.04rem);
+      line-height: 1.48;
+      color: var(--muted);
+      text-wrap: balance;
+    }
+
+    /* Category Bar */
+    .cat-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 22px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 38px;
+      padding: 0 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(35, 32, 29, 0.1);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(35, 32, 29, 0.04);
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .cat-pill:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .cat-pill .count {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(35, 32, 29, 0.07);
+      color: var(--muted);
+    }
+    .cat-pill.active {
+      background: var(--pill-color, var(--ink));
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 6px 16px rgba(35, 32, 29, 0.16);
+    }
+    .cat-pill.active .count {
+      background: rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+    }
+
+    /* Playable Drawing Card Grid (colorir-online spirit, upgraded!) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+      padding-bottom: 42px;
+    }
+
+    .draw-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-card);
+      background: var(--card-accent, var(--sky));
+      padding: 7px 7px 0;
+      box-shadow: 0 8px 20px rgba(35, 32, 29, 0.1);
+      cursor: pointer;
+      text-align: left;
+      border: none;
+      width: 100%;
+      transition: transform 0.26s var(--ease), box-shadow 0.26s var(--ease);
+    }
+    .draw-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(35, 32, 29, 0.15);
+    }
+    .draw-card:hover .card-media svg,
+    .draw-card:hover .card-media img {
+      transform: scale(1.045);
+    }
+
+    .card-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-media svg,
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background: var(--terra);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      box-shadow: 0 2px 8px rgba(217, 93, 57, 0.35);
+      pointer-events: none;
+    }
+
+    .fav-btn {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      z-index: 3;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(35, 32, 29, 0.1);
+      background: rgba(255, 255, 255, 0.97);
+      color: #6B6359;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      box-shadow: 0 2px 8px rgba(35, 32, 29, 0.12);
+      transition: transform 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+    .fav-btn:hover { transform: scale(1.1); color: #D98E04; }
+    .fav-btn.active { color: #E5A424; background: #FFFBF0; }
+    .fav-btn.active svg { fill: #E5A424; stroke: #C2820A; }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 8px 11px;
+      color: #FFFFFF;
+    }
+
+    .card-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 600;
+      line-height: 1.15;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--surface);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.3rem;
+    }
+    .empty-state p { margin: 0 0 18px; color: var(--muted); }
+
+    /* Showcase Sections (HQ Caramelo + Kit Imprimível) */
+    .showcase-section {
+      padding: 26px 0 42px;
+    }
+
+    .hq-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 36px;
+      align-items: center;
+      background: #FFFDF8;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(35, 32, 29, 0.06);
+    }
+
+    .hq-cover {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 14px 32px rgba(35, 32, 29, 0.16);
+      background: #F4EFE4;
+    }
+    .hq-cover img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hq-content h2,
+    .kit-content h2 {
+      margin: 0 0 12px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.55rem, 2.5vw, 2.15rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .hq-content p,
+    .kit-content p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.62;
+      max-width: 62ch;
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 16px 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .check-list .ico {
+      color: var(--sage);
+      margin-top: 2px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .kit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+      align-items: center;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 34px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(35, 32, 29, 0.06);
+    }
+
+    .kit-visuals {
+      display: grid;
+      gap: 16px;
+    }
+    .kit-img-main {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      background: var(--bg);
+    }
+    .kit-img-main img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .bump-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface-warm);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .bump-row img {
+      width: 108px;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .bump-row strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .bump-row span {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+      display: block;
+    }
+
+    .price-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 16px;
+      background: #FFFFFF;
+      border-top: 1px solid var(--line);
+      padding: 26px 0;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+    }
+    .footer-brand img { width: 32px; height: 32px; border-radius: 50%; }
+    .footer-inner a { color: var(--terra); text-decoration: none; font-weight: 600; }
+    .footer-inner a:hover { text-decoration: underline; }
+
+    /* =============================================
+       VIEW 2: FULL-WIDTH INTERACTIVE STUDIO
+       ============================================= */
+    .studio-wrap {
+      padding: 12px 0 32px;
+    }
+
+    .studio-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+    }
+
+    .studio-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .studio-title-group h2 {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .studio-cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .studio-nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .studio-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 316px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 10px 12px 12px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(35, 32, 29, 0.06);
+      position: relative;
+    }
+
+    .mission-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 7px 12px;
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+    .mission-strip strong {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--terra);
+      margin-right: 4px;
+    }
+
+    .canvas-viewport {
+      position: relative;
+      width: 100%;
+      max-width: min(100%, calc((100dvh - 265px) * 4 / 3));
+      margin: 0 auto;
+      aspect-ratio: 4 / 3;
+      background: #FFFFFF;
+      border-radius: 14px;
+      border: 2px solid rgba(35, 32, 29, 0.14);
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+    .canvas-viewport.custom-cursor { cursor: none; }
+
+    .canvas-zoom-inner {
+      position: absolute;
+      inset: 0;
+      transform-origin: center center;
+      transition: transform 0.2s var(--ease);
+    }
+
+    .layer-svg,
+    .layer-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .layer-svg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .layer-svg [data-fill] {
+      transition: fill 0.14s ease;
+    }
+    .layer-svg.bucket-mode [data-fill]:hover {
+      filter: brightness(0.95);
+    }
+
+    .layer-raster-lines {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      display: none;
+    }
+
+    .layer-confetti {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Custom Colored Brush Cursor (inspired by colorir-online, elevated!) */
+    .brush-cursor {
+      position: absolute;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 12;
+      display: none;
+      transform: translate(-50%, -50%);
+      will-change: transform;
+    }
+    .brush-cursor.visible { display: block; }
+    .brush-cursor-ring {
+      border-radius: 50%;
+      border: 2.5px solid #23201D;
+      box-shadow: 0 0 0 1.5px rgba(255,255,255,0.92), 0 4px 10px rgba(0,0,0,0.18);
+      transition: width 0.12s ease, height 0.12s ease;
+    }
+
+    /* Floating Zoom Pill */
+    .zoom-pill {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 14;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      box-shadow: var(--shadow-sm);
+    }
+    .zoom-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .zoom-btn:hover { background: var(--surface-warm); }
+    .zoom-val {
+      font-size: 0.74rem;
+      font-weight: 700;
+      min-width: 38px;
+      text-align: center;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Floating Reference Guide ("Guia de Cores") */
+    .ref-float {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 15;
+      width: 170px;
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 12px 28px rgba(35, 32, 29, 0.18);
+      border: 2px solid var(--amber);
+      display: none;
+    }
+    .ref-float.open { display: block; }
+    .ref-float-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      color: var(--ink);
+    }
+    .ref-close {
+      border: none;
+      background: var(--surface-warm);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+      color: var(--ink);
+    }
+    .ref-preview {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+      display: grid;
+      place-items: center;
+    }
+    .ref-preview img, .ref-preview svg { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .ref-note {
+      margin-top: 5px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Action Bar */
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn-ghost {
+      background: var(--surface-warm);
+      color: var(--ink);
+      border: 1px solid rgba(35, 32, 29, 0.08);
+    }
+    .btn-ghost:hover { background: #EAE2D3; }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-danger-confirm {
+      background: #C63A2E;
+      color: #FFFFFF;
+    }
+
+    /* Tools Sidebar */
+    .tools-card {
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(35, 32, 29, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: sticky;
+      top: 86px;
+    }
+
+    .panel-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .active-color-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .active-color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(35, 32, 29, 0.2);
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+    }
+    .tool-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 9px 2px;
+      border-radius: 12px;
+      border: 1px solid rgba(35, 32, 29, 0.1);
+      background: #FAF8F4;
+      color: var(--ink);
+      font-size: 0.67rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease), background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .tool-btn:hover { background: var(--surface-warm); }
+    .tool-btn.active {
+      background: var(--sky);
+      color: #FFFFFF;
+      border-color: var(--sky);
+      box-shadow: 0 5px 12px rgba(43, 116, 155, 0.25);
+    }
+
+    .sizes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .size-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid rgba(35, 32, 29, 0.1);
+      background: #FAF8F4;
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .size-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+    .size-dot {
+      border-radius: 50%;
+      background: currentColor;
+      display: inline-block;
+    }
+
+    .stamps-row {
+      display: none;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .stamps-row.visible { display: grid; }
+    .stamp-btn {
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(35, 32, 29, 0.12);
+      background: #FAF8F4;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .stamp-btn.active {
+      background: #FFF2E6;
+      border-color: var(--terra);
+      color: var(--terra);
+    }
+
+    /* 48-Color Organized Palette (8 x 6) */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 6px;
+    }
+    .swatch {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 2px solid rgba(35, 32, 29, 0.12);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.14s var(--ease), box-shadow 0.14s var(--ease);
+    }
+    .swatch:hover { transform: scale(1.16); }
+    .swatch.active {
+      transform: scale(1.18);
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--ink);
+      z-index: 2;
+      position: relative;
+    }
+
+    /* Subtle kit strip below studio */
+    .studio-upsell {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: #FFFDF8;
+      border: 1px solid rgba(217, 93, 57, 0.22);
+      border-radius: 16px;
+      padding: 14px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .studio-upsell p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+      z-index: 100;
+      white-space: nowrap;
+      max-width: 92vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* Print Header (hidden on screen) */
+    .print-header { display: none; }
+
+    /* Fullscreen helper */
+    .stage-card:fullscreen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+      border-radius: 0;
+      background: var(--bg);
+    }
+    .stage-card:fullscreen .canvas-viewport {
+      max-height: 76vh;
+      max-width: calc(76vh * 4 / 3);
+      margin: 0 auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .studio-workspace { grid-template-columns: 1fr; }
+      .tools-card { position: static; }
+      .palette-grid { grid-template-columns: repeat(12, 1fr); }
+      .nav-links .nav-link { display: none; }
+    }
+
+    @media (max-width: 820px) {
+      .hq-banner, .kit-grid { grid-template-columns: 1fr; padding: 24px; gap: 24px; }
+      .hq-cover { max-width: 280px; margin: 0 auto; }
+      .safe-badge { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .canvas-viewport { max-width: 100%; }
+      .topbar-inner { flex-wrap: wrap; height: auto; padding: 10px 0; gap: 10px; }
+      .search-wrap { order: 3; max-width: none; width: 100%; margin: 0; flex-basis: 100%; }
+      .nav-links { margin-left: auto; }
+      .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .card-footer { padding: 8px 6px 9px; }
+      .card-title { font-size: 0.88rem; }
+      .card-cta { display: none; }
+      .hero-compact { padding: 18px 0 12px; }
+      .cat-bar { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+      .cat-bar::-webkit-scrollbar { display: none; }
+      .cat-pill { flex-shrink: 0; }
+      .palette-grid { grid-template-columns: repeat(8, 1fr); }
+      .ref-float { width: 132px; }
+      .studio-actions { flex-direction: column; align-items: stretch; }
+      .action-group { justify-content: center; }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 14mm; }
+      body { background: #FFFFFF !important; }
+      .topbar, #view-home, .studio-topbar, .tools-card, .studio-actions, .studio-upsell, .zoom-pill, .ref-float, .toast, .site-footer, .brush-cursor, .layer-confetti {
+        display: none !important;
+      }
+      #view-studio { display: block !important; }
+      .container { max-width: 100%; padding: 0; }
+      .studio-wrap { padding: 0; }
+      .studio-workspace { display: block; }
+      .stage-card { box-shadow: none; border: none; padding: 0; }
+      .print-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2px dashed #CFC7B8;
+        padding-bottom: 10px;
+        margin-bottom: 14px;
+        font-family: 'Fredoka', sans-serif;
+        font-size: 11pt;
+      }
+      .canvas-viewport { border: 2px solid #23201D !important; border-radius: 10px; }
+      .canvas-zoom-inner { transform: none !important; }
     }
   </style>
 </head>
 <body>
-  <div class="pt-grain"></div>
-  <div class="pt-wrap">
-    <nav class="pt-nav" aria-label="Navegação principal">
-      <a class="pt-nav-brand" href="./">
-        <img src="img/logo.png" alt="Logo Pequeno Traço" />
-        <span>Pequeno Traço</span>
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#inicio" id="brandHome">
+        <img src="img/logo.png" alt="Pequeno Traço" />
+        <span class="brand-name">Pequeno Traço</span>
       </a>
-      <div class="pt-nav-links">
-        <a class="pt-nav-link" href="#o-que-vem">O que vem</a>
-        <a class="pt-nav-link" href="kit-completo.html">Kit Completo</a>
-      </div>
-      <a class="pt-nav-cta" href="#receber-amostra">Amostra Grátis</a>
-    </nav>
+      <span class="safe-badge">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        100% Sem Anúncios
+      </span>
 
-    <section class="pt-hero">
-      <div>
-        <span class="pt-eyebrow">Educação Infantil • 2 a 7 anos • Sem Algoritmo</span>
-        <h1>Tire seu filho das telas em <em>2 minutos</em> — com atividades prontas.</h1>
-        <p class="pt-lead">Baixe gratuitamente o <strong>Mini-Kit de 8 Páginas A4 para Colorir e Traçar</strong> (limpo em 300 DPI, sem marca d'água) e teste ao lado nosso <strong>Ateliê Interativo de Colorir</strong>.</p>
-        <ul class="pt-checks">
-          <li><span class="pt-check-dot">✓</span><span><strong>Traço grosso fechado:</strong> feito para mãozinhas pequenas e para economizar tinta na impressora.</span></li>
-          <li><span class="pt-check-dot">✓</span><span><strong>Missões lúdicas em cada folha:</strong> cores, simetria, Letra A e contagem de 1 a 3.</span></li>
-          <li><span class="pt-check-dot">✓</span><span><strong>Para mães e professoras:</strong> imprima em casa ou para a turma inteira em segundos.</span></li>
-        </ul>
-        <a class="pt-pill-cta" href="#receber-amostra">
-          Quero Minha Amostra Grátis
-          <span class="pt-pill-icon">↓</span>
+      <div class="search-wrap" role="search">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar: leão, dino, caramelo..." aria-label="Buscar desenhos para colorir" />
+        <button class="search-clear" id="searchClear" type="button" aria-label="Limpar busca">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <button class="nav-link" type="button" data-go="galeria">Desenhos</button>
+        <a class="nav-link" href="#hq-caramelo" data-go="hq">HQ Caramelo</a>
+        <a class="nav-link" href="#kit-completo" data-go="kit">Kit 40 Págs</a>
+        <a class="btn btn-primary btn-sm" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+          Kit R$ 19,90
         </a>
-        <div class="pt-micro">Download imediato em PDF • Zero cartão • Zero spam</div>
-      </div>
+      </nav>
+    </div>
+  </header>
 
-      <div class="pt-shell">
-        <div class="pt-core">
-          <div class="pt-demo-head">
-            <div class="pt-demo-title">Teste agora: toque para pintar!</div>
-            <div class="pt-demo-tabs">
-              <button type="button" class="pt-demo-tab active" data-demo="borboleta">Borboleta</button>
-              <button type="button" class="pt-demo-tab" data-demo="foguete">Foguete</button>
+  <!-- VIEW 1: HOME PORTAL -->
+  <main id="view-home">
+    <section class="container hero-compact" id="galeria">
+      <h1>Desenhos para Colorir Online Grátis</h1>
+      <p>Escolha um desenho e comece a pintar agora — zero anúncios, sem cadastro, no celular, tablet ou PC.</p>
+
+      <div class="cat-bar" id="catBar" role="tablist" aria-label="Categorias de desenhos"></div>
+    </section>
+
+    <section class="container">
+      <div class="cards-grid" id="cardsGrid"></div>
+    </section>
+
+    <!-- HQ Caramelo Spotlight -->
+    <section class="container showcase-section" id="hq-caramelo">
+      <div class="hq-banner">
+        <div class="hq-cover">
+          <img src="img/hq-caramelo-capa.jpg" alt="Capa da história em quadrinhos Caramelo: O Herói Sem Pedigree" loading="lazy" />
+        </div>
+        <div class="hq-content">
+          <h2>Caramelo: O Herói Sem Pedigree</h2>
+          <p>Uma história em quadrinhos emocionante para ler e colorir — leve e divertida para as crianças, com uma mensagem profunda para os adultos.</p>
+          <p>No mundo paralelo dos cães (onde os humanos aparecem sem rosto, como nos desenhos clássicos antigos), cada raça nasce com uma fama. Sem pedigree, Caramelo prova que coragem e amizade valem mais que qualquer etiqueta.</p>
+          <ul class="check-list">
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>8 capítulos ilustrados</strong> com balões de fala, traço grosso e <strong>Guia de Cores</strong> em cada página</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>Baseada nos <strong>7 arquétipos da Jornada do Herói</strong> (<em>O Herói de Mil Faces</em>)</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span>3 atividades criativas + perguntas para conversar + <strong>Certificado Oficial Herói de Coração</strong></span></li>
+          </ul>
+          <div class="cta-row">
+            <button type="button" class="btn btn-sky btn-lg" id="paintCarameloBtn">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+              Pintar Cena do Caramelo
+            </button>
+            <a class="btn btn-primary btn-lg" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+              Garantir HQ + Kit (R$ 19,90)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Printable Kit + Free Sample -->
+    <section class="container showcase-section" id="kit-completo">
+      <div class="kit-grid">
+        <div class="kit-content">
+          <h2>Leve para o Papel: Kit Completo A4 (300 DPI)</h2>
+          <p>Desligue as telas por 30 minutos hoje com um material pedagógico pronto para imprimir — com cabeçalho de Nome e Data e traço grosso que economiza tinta.</p>
+          <ul class="check-list">
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>40 páginas imprimíveis</strong> (Animais, Alfabeto A–Z, Números 1–10 e Formas) com <strong>Guia de Cores</strong></span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Bônus HQ Caramelo (16 págs):</strong> história completa em quadrinhos para ler e colorir</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Ateliê Interativo Online</strong> vitalício, zero anúncios e sem instalar nada</span></li>
+            <li><svg class="ico" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Amostra de 8 págs + Garantia de 7 dias</strong> • Pix, Cartão ou Apple Pay</span></li>
+          </ul>
+          <div class="cta-row">
+            <a class="btn btn-primary btn-lg" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+              Quero o Kit Completo — R$ 19,90
+            </a>
+            <a class="btn btn-secondary btn-lg" href="https://salvador-felipee6.systeme.io/942c02b2" target="_blank" rel="noopener">
+              Baixar Amostra Grátis (8 Págs)
+            </a>
+          </div>
+          <p class="price-note">Pagamento único e acesso imediato pela Kiwify. Sem mensalidades.</p>
+        </div>
+        <div class="kit-visuals">
+          <div class="kit-img-main">
+            <img src="img/mockup-kit.jpg" alt="Mockup do Kit Completo Pequeno Traço de 40 páginas" loading="lazy" />
+          </div>
+          <div class="bump-row">
+            <img src="img/mockup-bump.jpg" alt="Caderno Mãos Criativas" loading="lazy" />
+            <div>
+              <strong>Opcional no checkout: Caderno Mãos Criativas (+R$ 12,90)</strong>
+              <span>24 páginas extras de coordenação motora, labirintos, pontilhados e quadro de rotina visual sem tela.</span>
             </div>
           </div>
-          <div class="pt-demo-stage" id="ptDemoStage"></div>
-          <div class="pt-demo-colors">
-            <div class="pt-demo-swatches" id="ptDemoSwatches"></div>
-            <span class="pt-demo-hint">✨ Prévia real do app</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- VIEW 2: FULL-WIDTH INTERACTIVE STUDIO -->
+  <section id="view-studio" class="view-hidden">
+    <div class="container studio-wrap">
+      <div class="print-header">
+        <div><strong>Pequeno Traço — Ateliê Infantil</strong> • Colorir &amp; Aprender Sem Tela</div>
+        <div>Nome: ______________________ &nbsp; Data: ___/___/___</div>
+      </div>
+
+      <div class="studio-topbar">
+        <div class="studio-title-group">
+          <button type="button" class="btn btn-secondary btn-sm" id="backHomeBtn">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            Desenhos
+          </button>
+          <h2 id="studioTitle">Leãozinho do Sol</h2>
+          <span class="studio-cat-tag" id="studioCatTag">Animais</span>
+        </div>
+
+        <div class="studio-nav-controls">
+          <button type="button" class="btn btn-ghost btn-sm" id="prevBtn" title="Desenho anterior">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+            Anterior
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="nextBtn" title="Próximo desenho">
+            Próximo
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="refToggleBtn" title="Ver Guia de Cores">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 1 0 0 20c1.4 0 2.5-1.1 2.5-2.5 0-.6-.2-1.2-.6-1.7-.4-.4-.6-1-.6-1.6 0-1.4 1.1-2.5 2.5-2.5H18a4 4 0 0 0 4-4c0-4.4-4.5-7.7-10-7.7z"/></svg>
+            Guia de Cores
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="fullscreenBtn" title="Tela cheia">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="soundBtn" title="Ligar/desligar som">
+            <svg class="ico ico-sm" id="soundIco" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-workspace">
+        <div class="stage-card" id="stageCard">
+          <div class="mission-strip">
+            <span><strong>Missão:</strong><span id="studioMission">Escolha uma cor e pinte do seu jeito!</span></span>
+          </div>
+
+          <div class="canvas-viewport" id="canvasViewport">
+            <div class="canvas-zoom-inner" id="zoomInner">
+              <div class="layer-svg bucket-mode" id="svgLayer"></div>
+              <canvas class="layer-canvas" id="paintCanvas"></canvas>
+              <img class="layer-raster-lines" id="rasterLineOverlay" alt="" />
+            </div>
+
+            <canvas class="layer-confetti" id="confettiCanvas"></canvas>
+
+            <div class="brush-cursor" id="brushCursor">
+              <div class="brush-cursor-ring" id="brushCursorRing"></div>
+            </div>
+
+            <div class="zoom-pill" aria-label="Controle de zoom">
+              <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Diminuir zoom">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+              </button>
+              <span class="zoom-val" id="zoomVal">100%</span>
+              <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Aumentar zoom">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+            </div>
+
+            <div class="ref-float" id="refFloat">
+              <div class="ref-float-head">
+                <span>Guia de Cores</span>
+                <button type="button" class="ref-close" id="refCloseBtn" aria-label="Fechar guia">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+              </div>
+              <div class="ref-preview" id="refPreview"></div>
+              <div class="ref-note">Inspire-se ou invente!</div>
+            </div>
+          </div>
+
+          <div class="studio-actions">
+            <div class="action-group">
+              <button type="button" class="btn btn-ghost btn-sm" id="undoBtn" disabled>
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 1 1 0 12h-1"/></svg>
+                Desfazer
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="redoBtn" disabled>
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 1 0 0 12h1"/></svg>
+                Refazer
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearBtn">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                <span id="clearBtnLabel">Limpar Tudo</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="printBtn">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                Imprimir A4
+              </button>
+            </div>
+            <div class="action-group">
+              <button type="button" class="btn btn-sage btn-sm" id="finishBtn">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
+                Terminei!
+              </button>
+              <button type="button" class="btn btn-primary btn-sm" id="downloadBtn">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                Baixar PNG
+              </button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section class="pt-section" id="o-que-vem">
-      <div class="pt-section-head">
-        <span class="pt-eyebrow">O que vem no Mini-Kit Grátis (8 Páginas A4)</span>
-        <h2>Imprima em 2 minutos. Use hoje mesmo.</h2>
-        <p>Criado para resolver o fim de tarde agitado em casa e economizar o domingo de planejamento das professoras.</p>
-      </div>
-      <div class="pt-shell" style="margin-bottom:20px;">
-        <div class="pt-core" style="padding:12px;">
-          <img class="pt-showcase-img" src="img/mockup-kit-principal.png" alt="Folhas impressas de colorir Pequeno Traço com lápis de cor e tablet" />
-        </div>
-      </div>
-      <div class="pt-bento">
-        <div class="pt-shell"><div class="pt-core pt-bento-card">
-          <span class="pt-num" style="background:rgba(217,93,57,0.14);color:#C24B28;">01</span>
-          <h3>4 Desenhos com Missão</h3>
-          <p>Abelha (Letra A), Dinossauro Amigo (cores), Foguete (contagem 1–3) e Borboleta Simétrica em traço grosso.</p>
-        </div></div>
-        <div class="pt-shell"><div class="pt-core pt-bento-card">
-          <span class="pt-num" style="background:rgba(74,124,89,0.14);color:#2E5A3C;">02</span>
-          <h3>Coordenação Motora</h3>
-          <p>Folha de traçados pontilhados em ondas e zigue-zagues para preparar a firmeza da mão antes da escrita.</p>
-        </div></div>
-        <div class="pt-shell"><div class="pt-core pt-bento-card">
-          <span class="pt-num" style="background:rgba(45,106,142,0.14);color:#2D6A8E;">03</span>
-          <h3>Guia Rápido Sem Tela</h3>
-          <p>Como transformar 15 minutos diários de pintura em foco, calma e vínculo — mesmo nos dias mais corridos.</p>
-        </div></div>
-      </div>
-    </section>
+        <aside class="tools-card" aria-label="Ferramentas de pintura">
+          <div>
+            <div class="panel-label"><span>Ferramenta</span></div>
+            <div class="tools-grid" id="toolsGrid">
+              <button type="button" class="tool-btn active" data-tool="bucket" title="Balde Mágico (preencher área)">
+                <svg class="ico" viewBox="0 0 24 24"><path d="m19 11-8-8-8.5 8.5a2 2 0 0 0 0 2.8l5.2 5.2a2 2 0 0 0 2.8 0L19 11Z"/><path d="m5 2 5 5"/><path d="M2 13h15"/><path d="M22 20a2 2 0 1 1-4 0c0-1.6 2-3.5 2-3.5s2 1.9 2 3.5Z"/></svg>
+                Balde
+              </button>
+              <button type="button" class="tool-btn" data-tool="brush" title="Pincel livre">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L11 16l-4 1 1-4Z"/><path d="m15 5 4 4"/></svg>
+                Pincel
+              </button>
+              <button type="button" class="tool-btn" data-tool="rainbow" title="Giz Arco-Íris">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M18 17a6 6 0 0 0-12 0"/><path d="M14 17a2 2 0 0 0-4 0"/></svg>
+                Giz
+              </button>
+              <button type="button" class="tool-btn" data-tool="eraser" title="Borracha">
+                <svg class="ico" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a2 2 0 0 1 0-2.8L14 2.6a2 2 0 0 1 2.8 0l4.6 4.6a2 2 0 0 1 0 2.8L10 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+                Borracha
+              </button>
+              <button type="button" class="tool-btn" data-tool="stamp" title="Carimbos">
+                <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
+                Carimbo
+              </button>
+            </div>
+          </div>
 
-    <section class="pt-section" id="receber-amostra">
-      <div class="pt-shell pt-optin-box">
-        <div class="pt-core" style="padding:40px 28px;">
-          <span class="pt-eyebrow">Download Imediato • 100% Gratuito</span>
-          <h2>Liberar seu Mini-Kit de 8 Páginas A4 agora</h2>
-          <p>Preencha seu primeiro nome e e-mail para baixar o PDF na hora e conhecer a condição especial do Kit Completo (40 págs + Ateliê Interativo).</p>
-          <form class="pt-form" id="ptOptinForm">
-            <input class="pt-input" id="ptName" type="text" placeholder="Seu primeiro nome" required />
-            <input class="pt-input" id="ptEmail" type="email" placeholder="Seu melhor e-mail" required />
-            <button type="submit" class="pt-pill-cta" style="width:100%;">
-              Baixar Amostra Grátis Agora
-              <span class="pt-pill-icon">↓</span>
+          <div id="sizesBlock">
+            <div class="panel-label"><span>Espessura</span></div>
+            <div class="sizes-row" id="sizesRow">
+              <button type="button" class="size-btn" data-size="8"><span class="size-dot" style="width:7px;height:7px;"></span>Fino</button>
+              <button type="button" class="size-btn active" data-size="16"><span class="size-dot" style="width:12px;height:12px;"></span>Médio</button>
+              <button type="button" class="size-btn" data-size="28"><span class="size-dot" style="width:18px;height:18px;"></span>Grosso</button>
+            </div>
+          </div>
+
+          <div class="stamps-row" id="stampsRow">
+            <button type="button" class="stamp-btn active" data-stamp="star" title="Estrela">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
             </button>
-          </form>
-          <div class="pt-success" id="ptSuccess">
-            🎉 Download iniciado! Levando você para a oferta única de boas-vindas...
+            <button type="button" class="stamp-btn" data-stamp="heart" title="Coração">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12C19 16.5 12 21 12 21Z"/></svg>
+            </button>
+            <button type="button" class="stamp-btn" data-stamp="flower" title="Flor">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="6.5" r="2.8"/><circle cx="12" cy="17.5" r="2.8"/><circle cx="6.5" cy="12" r="2.8"/><circle cx="17.5" cy="12" r="2.8"/></svg>
+            </button>
+            <button type="button" class="stamp-btn" data-stamp="sun" title="Sol">
+              <svg class="ico ico-lg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+            </button>
           </div>
-          <div class="pt-micro" style="margin-top:16px;">Ou <a href="kit-completo.html" style="color:var(--terra-dark);font-weight:700;">ver direto o Kit Completo por R$ 19,90 →</a></div>
-        </div>
-      </div>
-    </section>
 
-    <footer class="pt-footer">
-      <img src="img/logo.png" alt="Pequeno Traço" />
-      <div><strong>Pequeno Traço — Ateliê Infantil</strong> • Dúvidas: salvador.felipee6@gmail.com</div>
-    </footer>
-  </div>
+          <div>
+            <div class="panel-label">
+              <span>Paleta (48 cores)</span>
+              <span class="active-color-chip"><span class="active-color-dot" id="activeColorDot"></span><span id="activeColorHex">#D95D39</span></span>
+            </div>
+            <div class="palette-grid" id="paletteGrid"></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="studio-upsell">
+        <p><strong>Quer imprimir 40 desenhos em alta definição (300 DPI) + a HQ do Caramelo (16 págs)?</strong> Tudo pronto em PDF A4 para brincar longe das telas.</p>
+        <a class="btn btn-primary btn-sm" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+          Conhecer o Kit Completo (R$ 19,90)
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="img/logo.png" alt="Pequeno Traço" />
+        <span>Pequeno Traço — Ateliê Infantil</span>
+      </div>
+      <div>100% Sem Anúncios • Seguro para Crianças • Suporte: <a href="mailto:salvador.felipee6@gmail.com">salvador.felipee6@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
   (function () {
-    const DEMO_COLORS = ['#D95D39', '#E9B44C', '#4A7C59', '#2D6A8E', '#D88C9A', '#7FB069'];
-    const DEMOS = {
-      borboleta: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-        <rect data-df="1" width="800" height="600" fill="#FFFFFF"/>
-        <path data-df="1" d="M380 285 C245 75 75 110 115 260 C138 332 250 350 375 320 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path data-df="1" d="M420 285 C555 75 725 110 685 260 C662 332 550 350 425 320 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path data-df="1" d="M376 325 C225 335 160 445 235 505 C295 552 375 480 385 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path data-df="1" d="M424 325 C575 335 640 445 565 505 C505 552 425 480 415 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <circle data-df="1" cx="235" cy="215" r="46" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <circle data-df="1" cx="565" cy="215" r="46" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <circle data-df="1" cx="285" cy="422" r="36" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <circle data-df="1" cx="515" cy="422" r="36" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <ellipse data-df="1" cx="400" cy="340" rx="28" ry="125" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <circle data-df="1" cx="400" cy="188" r="34" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path d="M385 156 Q350 100 325 110" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
-        <path d="M415 156 Q450 100 475 110" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="388" cy="182" r="5" fill="#23201D"/><circle cx="412" cy="182" r="5" fill="#23201D"/>
-        <path d="M388 198 Q400 208 412 198" fill="none" stroke="#23201D" stroke-width="4" stroke-linecap="round"/>
-      </svg>`,
-      foguete: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
-        <rect data-df="1" width="800" height="600" fill="#FFFFFF"/>
-        <circle data-df="1" cx="650" cy="145" r="62" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <ellipse cx="650" cy="145" rx="112" ry="22" transform="rotate(-18 650 145)" fill="none" stroke="#23201D" stroke-width="9"/>
-        <path data-df="1" d="M135 125 L148 158 L184 160 L156 182 L166 218 L135 198 L104 218 L114 182 L86 160 L122 158 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <path data-df="1" d="M620 405 L632 432 L662 435 L639 453 L647 482 L620 466 L593 482 L601 453 L578 435 L608 432 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <path data-df="1" d="M400 72 C335 145 315 265 322 385 L478 385 C485 265 465 145 400 72 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path data-df="1" d="M352 150 Q400 172 448 150 C432 112 416 90 400 72 C384 90 368 112 352 150 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-        <circle data-df="1" cx="400" cy="245" r="46" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path data-df="1" d="M322 308 L248 395 L322 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path data-df="1" d="M478 308 L552 395 L478 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
-        <path data-df="1" d="M355 415 C340 475 375 505 400 548 C425 505 460 475 445 415 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
-      </svg>`
+    'use strict';
+
+    // 48-color organized palette (8 cols x 6 rows by hue family)
+    const PALETTE = [
+      // Reds / Corals / Oranges
+      '#B91C1C', '#E03131', '#FF5A5F', '#D95D39', '#F08C00', '#FF9F1C', '#FFC078', '#FFE3C2',
+      // Yellows / Warm Golds
+      '#C98A09', '#E5A424', '#F59F00', '#FFD43B', '#FFE066', '#FFF3BF', '#D4A373', '#FAEDCD',
+      // Greens
+      '#2B580C', '#3E734E', '#2F9E44', '#51CF66', '#82C91E', '#94D82D', '#B2F2BB', '#D8F5A2',
+      // Blues / Teals
+      '#1864AB', '#2B749B', '#1C7ED6', '#339AF0', '#22B8CF', '#66D9E8', '#A5D8FF', '#D0EBFF',
+      // Purples / Pinks
+      '#5F3DC4', '#7950F2', '#9775FA', '#BE4BDB', '#C85A77', '#F06595', '#FAA2C1', '#F3D9FA',
+      // Caramelo / Skin / Earth / Neutrals
+      '#6F4E37', '#A46534', '#C68642', '#F1C27D', '#23201D', '#6B6660', '#C4BEB5', '#FFFFFF'
+    ];
+
+    const CAT_META = {
+      'Todos':       { color: '#23201D' },
+      'Animais':     { color: '#D95D39' },
+      'HQ Caramelo': { color: '#C68642' },
+      'Fantasia':    { color: '#7A63B5' },
+      'Alfabeto':    { color: '#2B749B' },
+      'Números':     { color: '#3E734E' },
+      'Favoritos':   { color: '#C85A77' }
     };
-    let activeColor = DEMO_COLORS[0];
-    const stage = document.getElementById('ptDemoStage');
-    const swWrap = document.getElementById('ptDemoSwatches');
-    DEMO_COLORS.forEach((c, i) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'pt-ds' + (i === 0 ? ' active' : '');
-      b.style.background = c;
-      b.onclick = () => {
-        activeColor = c;
-        swWrap.querySelectorAll('.pt-ds').forEach(x => x.classList.remove('active'));
-        b.classList.add('active');
-      };
-      swWrap.appendChild(b);
-    });
-    function renderDemo(key) {
-      stage.innerHTML = DEMOS[key];
-      stage.querySelectorAll('[data-df]').forEach(el => {
-        el.addEventListener('click', () => el.setAttribute('fill', activeColor));
+
+    const DRAWINGS = [
+      // Featured Illustrated HQ Caramelo (raster scanline flood-fill!)
+      {
+        id: 'caramelo-bairro',
+        name: 'Caramelo no Bairro',
+        cat: 'HQ Caramelo',
+        type: 'raster',
+        accent: '#D97B29',
+        badge: 'Novo • HQ',
+        src: 'img/desenhos/caramelo-bairro.png',
+        ref: 'img/refs/caramelo-bairro.jpg',
+        mission: 'Pinte o vira-lata Caramelo em tons dourados e dê cor ao passeio pelo bairro!'
+      },
+      {
+        id: 'leao',
+        name: 'Leãozinho do Sol',
+        cat: 'Animais',
+        type: 'svg',
+        accent: '#E5A424',
+        ref: 'img/refs/leao.jpg',
+        mission: 'Pinte a juba de amarelo ou laranja e conte quantas flores existem no jardim!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M0 440 Q200 410 400 440 T800 430 L800 600 L0 600 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="120" cy="110" r="56" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <g stroke="#23201D" stroke-width="5" stroke-linecap="round">
+            <line x1="120" y1="30" x2="120" y2="12"/><line x1="120" y1="190" x2="120" y2="208"/>
+            <line x1="40" y1="110" x2="22" y2="110"/><line x1="200" y1="110" x2="218" y2="110"/>
+            <line x1="64" y1="54" x2="50" y2="40"/><line x1="176" y1="166" x2="190" y2="180"/>
+            <line x1="176" y1="54" x2="190" y2="40"/><line x1="64" y1="166" x2="50" y2="180"/>
+          </g>
+          <path data-fill="1" d="M620 110 C620 85 655 75 670 92 C685 70 725 75 730 100 C755 100 765 135 735 145 L625 145 C595 140 595 112 620 110Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <ellipse data-fill="1" cx="400" cy="400" rx="92" ry="86" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <ellipse data-fill="1" cx="400" cy="415" rx="52" ry="50" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <path data-fill="1" d="M478 440 Q560 430 570 360" fill="none" stroke="#23201D" stroke-width="8" stroke-linecap="round"/>
+          <ellipse data-fill="1" cx="576" cy="346" rx="22" ry="26" transform="rotate(20 576 346)" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <ellipse data-fill="1" cx="350" cy="474" rx="28" ry="20" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <ellipse data-fill="1" cx="450" cy="474" rx="28" ry="20" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="400" cy="230" r="126" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="320" cy="145" r="28" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="480" cy="145" r="28" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="400" cy="234" r="82" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle cx="370" cy="222" r="9" fill="#23201D"/><circle cx="430" cy="222" r="9" fill="#23201D"/>
+          <circle cx="373" cy="219" r="3" fill="#FFFFFF"/><circle cx="433" cy="219" r="3" fill="#FFFFFF"/>
+          <ellipse data-fill="1" cx="400" cy="248" rx="18" ry="12" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path d="M376 268 Q400 288 424 268" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <g transform="translate(150,470)">
+            <line x1="0" y1="0" x2="0" y2="75" stroke="#23201D" stroke-width="6"/>
+            <circle data-fill="1" cx="-22" cy="-10" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="22" cy="-10" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="0" cy="-28" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="0" cy="12" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="0" cy="-8" r="14" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          </g>
+          <g transform="translate(650,465)">
+            <line x1="0" y1="0" x2="0" y2="75" stroke="#23201D" stroke-width="6"/>
+            <circle data-fill="1" cx="-22" cy="-10" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="22" cy="-10" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="0" cy="-28" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="0" cy="12" r="18" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle data-fill="1" cx="0" cy="-8" r="14" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: 'dino',
+        name: 'Dinossauro Dino',
+        cat: 'Animais',
+        type: 'svg',
+        accent: '#3E734E',
+        ref: 'img/refs/dino.jpg',
+        mission: 'Pinte cada bolinha nas costas do Dino de uma cor diferente e invente um nome para ele!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M0 460 Q250 425 500 455 T800 445 L800 600 L0 600 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M555 445 L620 250 L685 250 L750 445 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M618 250 Q652 278 687 250 L674 286 Q652 298 630 286 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <path data-fill="1" d="M620 210 C600 185 628 152 652 178 C676 152 704 185 684 210 L652 238 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M90 120 C90 95 128 84 145 102 C164 80 205 88 208 112 C232 115 238 148 210 154 L96 154 C68 150 68 122 90 120Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M120 445 C110 355 180 285 315 280 C395 276 445 215 442 155 C440 105 495 92 535 125 C565 148 560 198 515 208 C490 214 480 250 475 295 C470 350 460 400 445 455 L445 498 L392 498 L392 458 L280 458 L280 498 L225 498 L225 455 C165 462 128 460 120 445Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <ellipse data-fill="1" cx="325" cy="408" rx="95" ry="42" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle data-fill="1" cx="255" cy="340" r="22" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle data-fill="1" cx="325" cy="322" r="26" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle data-fill="1" cx="395" cy="342" r="20" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle cx="512" cy="148" r="9" fill="#23201D"/><circle cx="515" cy="145" r="3" fill="#FFFFFF"/>
+          <path d="M510 176 Q532 192 552 174" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'foguete',
+        name: 'Foguete Espacial',
+        cat: 'Fantasia',
+        type: 'svg',
+        accent: '#7A63B5',
+        ref: 'img/refs/foguete.jpg',
+        mission: 'Conte as 4 estrelas grandes e pinte o foguete com suas 3 cores favoritas!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <circle data-fill="1" cx="655" cy="145" r="64" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <ellipse data-fill="1" cx="655" cy="145" rx="115" ry="24" transform="rotate(-18 655 145)" fill="none" stroke="#23201D" stroke-width="10"/>
+          <path data-fill="1" d="M135 125 L148 158 L184 160 L156 182 L166 218 L135 198 L104 218 L114 182 L86 160 L122 158 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M235 390 L245 415 L272 417 L251 434 L258 460 L235 445 L212 460 L219 434 L198 417 L225 415 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M625 405 L636 432 L666 435 L643 453 L651 482 L625 466 L599 482 L607 453 L584 435 L614 432 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M510 70 L519 92 L542 94 L524 108 L530 130 L510 118 L490 130 L496 108 L478 94 L501 92 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M400 72 C335 145 315 265 322 385 L478 385 C485 265 465 145 400 72 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <path data-fill="1" d="M352 150 Q400 172 448 150 C432 112 416 90 400 72 C384 90 368 112 352 150 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="400" cy="245" r="46" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="400" cy="245" r="30" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <path data-fill="1" d="M322 308 L248 395 L322 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <path data-fill="1" d="M478 308 L552 395 L478 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <rect data-fill="1" x="348" y="385" width="104" height="32" rx="10" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M355 418 C340 475 375 505 400 548 C425 505 460 475 445 418 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M376 418 C370 458 388 478 400 502 C412 478 430 458 424 418 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+        </svg>`
+      },
+      {
+        id: 'raposa-floresta',
+        name: 'Raposa da Floresta',
+        cat: 'Animais',
+        type: 'raster',
+        accent: '#D95D39',
+        src: 'img/desenhos/raposa-floresta.png',
+        ref: 'img/refs/raposa-floresta.jpg',
+        mission: 'Misture laranja, creme e verde-folha para dar vida à raposa amiga!'
+      },
+      {
+        id: 'baleia',
+        name: 'Baleia Feliz',
+        cat: 'Animais',
+        type: 'svg',
+        accent: '#2B749B',
+        ref: 'img/refs/baleia.jpg',
+        mission: 'Pinte o mar de azul e descubra quantas bolhas de ar a baleia soltou!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M0 430 Q65 400 130 430 T260 430 T390 430 T520 430 T650 430 T800 430 L800 600 L0 600 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M360 220 C355 155 290 120 265 160 C295 165 322 185 335 225 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M375 220 C385 150 448 115 478 158 C446 165 418 188 402 225 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="170" cy="175" r="22" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="220" cy="120" r="16" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="620" cy="180" r="26" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M180 345 C180 230 330 210 470 255 C555 282 615 340 655 290 C665 245 715 245 715 285 C715 305 695 318 680 322 C715 335 735 375 705 395 C670 415 635 385 628 355 C585 430 470 470 335 455 C235 444 180 405 180 345 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <path data-fill="1" d="M185 370 Q320 355 465 418 C425 455 345 462 280 448 C222 435 190 408 185 370 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M395 365 C430 348 475 375 458 410 C432 418 400 398 395 365 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle cx="268" cy="318" r="10" fill="#23201D"/><circle cx="271" cy="315" r="3" fill="#FFFFFF"/>
+          <path d="M210 370 Q248 395 290 368" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <g transform="translate(150,515)">
+            <ellipse data-fill="1" cx="0" cy="0" rx="44" ry="24" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <path data-fill="1" d="M40 0 L68 -18 L68 18 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle cx="-18" cy="-4" r="4" fill="#23201D"/>
+          </g>
+          <g transform="translate(615,525)">
+            <ellipse data-fill="1" cx="0" cy="0" rx="44" ry="24" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <path data-fill="1" d="M-40 0 L-68 -18 L-68 18 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+            <circle cx="18" cy="-4" r="4" fill="#23201D"/>
+          </g>
+        </svg>`
+      },
+      {
+        id: 'borboleta',
+        name: 'Borboleta Simétrica',
+        cat: 'Animais',
+        type: 'svg',
+        accent: '#C85A77',
+        ref: 'img/refs/borboleta.jpg',
+        mission: 'Missão Simetria: pinte a asa esquerda igualzinha à asa direita!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M380 285 C245 75 75 110 115 260 C138 332 250 350 375 320 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <path data-fill="1" d="M420 285 C555 75 725 110 685 260 C662 332 550 350 425 320 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <path data-fill="1" d="M376 325 C225 335 160 445 235 505 C295 552 375 480 385 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <path data-fill="1" d="M424 325 C575 335 640 445 565 505 C505 552 425 480 415 385 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="235" cy="215" r="46" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="565" cy="215" r="46" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="285" cy="422" r="36" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="515" cy="422" r="36" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <ellipse data-fill="1" cx="400" cy="340" rx="28" ry="125" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="400" cy="188" r="34" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <path d="M385 156 Q350 100 325 110" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M415 156 Q450 100 475 110" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <circle data-fill="1" cx="322" cy="108" r="10" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle data-fill="1" cx="478" cy="108" r="10" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle cx="388" cy="182" r="5" fill="#23201D"/><circle cx="412" cy="182" r="5" fill="#23201D"/>
+          <path d="M388 198 Q400 208 412 198" fill="none" stroke="#23201D" stroke-width="4" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'castelo',
+        name: 'Castelo Arco-Íris',
+        cat: 'Fantasia',
+        type: 'svg',
+        accent: '#C85A77',
+        mission: 'Pinte as 3 faixas do arco-íris e conte quantas bandeirinhas existem nas torres!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M60 490 A340 340 0 0 1 740 490 L692 490 A292 292 0 0 0 108 490 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M108 490 A292 292 0 0 1 692 490 L646 490 A246 246 0 0 0 154 490 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M154 490 A246 246 0 0 1 646 490 L602 490 A202 202 0 0 0 198 490 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M0 490 L800 490 L800 600 L0 600 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <rect data-fill="1" x="285" y="295" width="230" height="195" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="205" y="235" width="90" height="255" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="505" y="235" width="90" height="255" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="355" y="185" width="90" height="110" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <polygon data-fill="1" points="190,235 250,145 310,235" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <polygon data-fill="1" points="490,235 550,145 610,235" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <polygon data-fill="1" points="340,185 400,85 460,185" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <line x1="250" y1="145" x2="250" y2="100" stroke="#23201D" stroke-width="5"/>
+          <polygon data-fill="1" points="250,100 296,114 250,128" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <line x1="400" y1="85" x2="400" y2="40" stroke="#23201D" stroke-width="5"/>
+          <polygon data-fill="1" points="400,40 448,54 400,68" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <line x1="550" y1="145" x2="550" y2="100" stroke="#23201D" stroke-width="5"/>
+          <polygon data-fill="1" points="550,100 596,114 550,128" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <path data-fill="1" d="M350 490 L350 400 A50 50 0 0 1 450 400 L450 490 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="250" cy="300" r="20" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="550" cy="300" r="20" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="400" cy="238" r="20" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+        </svg>`
+      },
+      {
+        id: 'elefante-baloes',
+        name: 'Elefante com Balões',
+        cat: 'Animais',
+        type: 'raster',
+        accent: '#2A8282',
+        src: 'img/desenhos/elefante-baloes.png',
+        ref: 'img/refs/elefante-baloes.jpg',
+        mission: 'Pinte cada balão de uma cor bem alegre e escolha um tom fofo para o elefantinho!'
+      },
+      {
+        id: 'trem',
+        name: 'Trem das Formas',
+        cat: 'Fantasia',
+        type: 'svg',
+        accent: '#E06D53',
+        ref: 'img/refs/trem.jpg',
+        mission: 'Pinte os CÍRCULOS de vermelho, os QUADRADOS de azul e os TRIÂNGULOS de amarelo!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <line x1="0" y1="478" x2="800" y2="478" stroke="#23201D" stroke-width="8"/>
+          <line x1="0" y1="498" x2="800" y2="498" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="150" cy="120" r="50" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="555" cy="145" r="26" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="510" cy="105" r="34" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="452" cy="82" r="40" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <rect data-fill="1" x="115" y="295" width="160" height="130" rx="8" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="145" y="325" width="100" height="65" rx="6" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <polygon data-fill="1" points="100,295 195,215 290,295" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <rect data-fill="1" x="275" y="378" width="45" height="22" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <rect data-fill="1" x="320" y="245" width="125" height="180" rx="8" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="342" y="272" width="80" height="62" rx="6" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <rect data-fill="1" x="305" y="218" width="155" height="28" rx="6" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="445" y="298" width="175" height="127" rx="8" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="542" y="198" width="44" height="100" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <polygon data-fill="1" points="620,425 695,425 620,335" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <circle data-fill="1" cx="165" cy="435" r="40" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="255" cy="435" r="40" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="382" cy="435" r="40" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="492" cy="435" r="40" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle data-fill="1" cx="585" cy="435" r="40" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+        </svg>`
+      },
+      {
+        id: 'coruja-leitura',
+        name: 'Coruja da Leitura',
+        cat: 'Animais',
+        type: 'raster',
+        accent: '#7A63B5',
+        src: 'img/desenhos/coruja-leitura.png',
+        ref: 'img/refs/coruja-leitura.jpg',
+        mission: 'Escolha cores bem aconchegantes para a coruja sabia e o livro dela!'
+      },
+      {
+        id: 'letra-a',
+        name: 'Letra A — Abelha',
+        cat: 'Alfabeto',
+        type: 'svg',
+        accent: '#E5A424',
+        mission: 'Fale em voz alta: "A de ABELHA!" e pinte a letra A bem forte!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M235 490 L135 490 L265 110 L365 110 L495 490 L395 490 L370 405 L260 405 Z M286 320 L344 320 L315 210 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="7" stroke-linejoin="round"/>
+          <ellipse data-fill="1" cx="565" cy="235" rx="44" ry="70" transform="rotate(-25 565 235)" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <ellipse data-fill="1" cx="630" cy="235" rx="44" ry="70" transform="rotate(25 630 235)" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <ellipse data-fill="1" cx="600" cy="340" rx="88" ry="62" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="572" y="280" width="28" height="120" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <rect data-fill="1" x="624" y="284" width="26" height="112" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle cx="538" cy="326" r="8" fill="#23201D"/>
+          <path d="M525 352 Q542 365 558 352" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M532 288 Q515 245 495 250" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <path d="M552 282 Q545 240 532 242" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <circle data-fill="1" cx="600" cy="510" r="24" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle data-fill="1" cx="566" cy="500" r="20" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle data-fill="1" cx="634" cy="500" r="20" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+          <circle data-fill="1" cx="600" cy="472" r="20" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+        </svg>`
+      },
+      {
+        id: 'letra-b',
+        name: 'Letra B — Balão',
+        cat: 'Alfabeto',
+        type: 'svg',
+        accent: '#2B749B',
+        mission: 'B de BALÃO! Pinte a letra B e os 2 balões com cores bem alegres!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M135 110 L300 110 C385 110 420 155 420 205 C420 245 395 275 355 288 C405 300 438 338 438 388 C438 450 388 490 305 490 L135 490 Z M225 182 L225 258 L288 258 C318 258 332 242 332 220 C332 198 318 182 288 182 Z M225 326 L225 418 L302 418 C334 418 348 400 348 372 C348 344 334 326 302 326 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M555 340 Q540 420 585 520" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <ellipse data-fill="1" cx="555" cy="225" rx="78" ry="102" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <polygon data-fill="1" points="542,326 568,326 555,346" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path d="M675 395 Q645 455 585 520" fill="none" stroke="#23201D" stroke-width="5" stroke-linecap="round"/>
+          <ellipse data-fill="1" cx="675" cy="300" rx="64" ry="84" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <polygon data-fill="1" points="663,383 687,383 675,402" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+        </svg>`
+      },
+      {
+        id: 'num-1',
+        name: 'Número 1 — Maçã',
+        cat: 'Números',
+        type: 'svg',
+        accent: '#D95D39',
+        mission: 'Mostre 1 dedinho! Pinte o número 1 e 1 maçã bem gostosa!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M210 185 L295 110 L365 110 L365 415 L430 415 L430 490 L215 490 L215 415 L280 415 L280 220 L210 265 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="7" stroke-linejoin="round"/>
+          <path data-fill="1" d="M600 180 C610 140 628 128 632 130" fill="none" stroke="#23201D" stroke-width="10" stroke-linecap="round"/>
+          <path data-fill="1" d="M615 158 C655 120 715 130 708 175 C678 196 635 186 615 158 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M600 218 C545 180 468 230 482 340 C495 438 560 475 600 448 C640 475 705 438 718 340 C732 230 655 180 600 218 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="7"/>
+          <circle data-fill="1" cx="555" cy="295" r="22" fill="#FFFFFF" stroke="#23201D" stroke-width="4"/>
+        </svg>`
+      },
+      {
+        id: 'num-3',
+        name: 'Número 3 — Estrelas',
+        cat: 'Números',
+        type: 'svg',
+        accent: '#3E734E',
+        mission: 'Conte em voz alta: 1, 2, 3 estrelas! Pinte cada uma de uma cor diferente!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M160 155 C195 110 260 96 315 108 C388 124 428 170 422 225 C418 265 390 292 350 302 C402 315 438 352 435 405 C430 470 368 508 278 502 C215 498 168 472 140 432 L198 378 C222 408 250 422 288 422 C328 422 348 404 348 380 C348 350 322 336 270 336 L245 336 L245 270 L270 270 C318 270 338 254 338 228 C338 202 318 186 284 186 C250 186 226 202 208 224 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="7" stroke-linejoin="round"/>
+          <path data-fill="1" d="M600 85 L622 142 L682 145 L636 184 L652 242 L600 210 L548 242 L564 184 L518 145 L578 142 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <path data-fill="1" d="M600 245 L622 302 L682 305 L636 344 L652 402 L600 370 L548 402 L564 344 L518 305 L578 302 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <path data-fill="1" d="M600 405 L622 462 L682 465 L636 504 L652 562 L600 530 L548 562 L564 504 L518 465 L578 462 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+        </svg>`
+      },
+      {
+        id: 'casinha',
+        name: 'Casinha na Floresta',
+        cat: 'Fantasia',
+        type: 'svg',
+        accent: '#3E734E',
+        mission: 'Pinte o telhado de vermelho, as árvores de verde e imagine quem mora aí dentro!',
+        svg: `<svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+          <rect data-fill="1" x="0" y="0" width="800" height="600" fill="#FFFFFF"/>
+          <path data-fill="1" d="M0 445 Q220 420 440 448 T800 438 L800 600 L0 600 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="685" cy="115" r="52" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <rect data-fill="1" x="112" y="340" width="44" height="115" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="134" cy="275" r="78" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="635" y="355" width="40" height="100" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <polygon data-fill="1" points="655,195 585,360 725,360" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <rect data-fill="1" x="455" y="135" width="48" height="115" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <rect data-fill="1" x="255" y="280" width="290" height="200" rx="8" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <polygon data-fill="1" points="220,285 400,130 580,285" fill="#FFFFFF" stroke="#23201D" stroke-width="6" stroke-linejoin="round"/>
+          <path data-fill="1" d="M358 480 L358 390 A42 42 0 0 1 442 390 L442 480 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="6"/>
+          <circle cx="426" cy="432" r="6" fill="#23201D"/>
+          <rect data-fill="1" x="282" y="330" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <rect data-fill="1" x="462" y="330" width="56" height="56" rx="8" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <circle data-fill="1" cx="400" cy="228" r="30" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+          <path data-fill="1" d="M358 480 L300 600 L500 600 L442 480 Z" fill="#FFFFFF" stroke="#23201D" stroke-width="5"/>
+        </svg>`
+      }
+    ];
+
+    const CATS = ['Todos', 'Animais', 'HQ Caramelo', 'Fantasia', 'Alfabeto', 'Números', 'Favoritos'];
+    const FAVORITES_KEY = 'pt_favoritos_v1';
+    const CANVAS_W = 800;
+    const CANVAS_H = 600;
+
+    function loadFavs() {
+      try { return new Set(JSON.parse(localStorage.getItem(FAVORITES_KEY) || '[]')); }
+      catch { return new Set(); }
+    }
+    function saveFavs() {
+      try { localStorage.setItem(FAVORITES_KEY, JSON.stringify([...state.favs])); } catch {}
+    }
+
+    const state = {
+      cat: 'Todos',
+      query: '',
+      favs: loadFavs(),
+      drawing: null,
+      tool: 'bucket',
+      color: '#D95D39',
+      size: 16,
+      stamp: 'star',
+      sound: true,
+      zoom: 1,
+      hue: 0,
+      undoStack: [],
+      redoStack: [],
+      clearArmed: false,
+      rasterMask: null, // Uint8Array(800*600) -> 1 where ink line blocks fill
+      rasterImg: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const viewHome = $('view-home');
+    const viewStudio = $('view-studio');
+    const catBar = $('catBar');
+    const cardsGrid = $('cardsGrid');
+    const searchInput = $('searchInput');
+    const searchClear = $('searchClear');
+    const svgLayer = $('svgLayer');
+    const paintCanvas = $('paintCanvas');
+    const pctx = paintCanvas.getContext('2d', { willReadFrequently: true });
+    const rasterLineOverlay = $('rasterLineOverlay');
+    const confettiCanvas = $('confettiCanvas');
+    const cctx = confettiCanvas.getContext('2d');
+    const viewport = $('canvasViewport');
+    const zoomInner = $('zoomInner');
+    const brushCursor = $('brushCursor');
+    const brushCursorRing = $('brushCursorRing');
+    const toastEl = $('toast');
+
+    paintCanvas.width = CANVAS_W;
+    paintCanvas.height = CANVAS_H;
+
+    // Gentle Web Audio chime
+    let audioCtx = null;
+    function chime(freq = 520, dur = 0.07, type = 'sine') {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+    }
+
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+
+    function filteredDrawings() {
+      const q = state.query.trim().toLowerCase();
+      return DRAWINGS.filter(d => {
+        if (state.cat === 'Favoritos' && !state.favs.has(d.id)) return false;
+        if (state.cat !== 'Todos' && state.cat !== 'Favoritos' && d.cat !== state.cat) return false;
+        if (q && !(d.name.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q))) return false;
+        return true;
       });
     }
-    document.querySelectorAll('.pt-demo-tab').forEach(t => {
-      t.onclick = () => {
-        document.querySelectorAll('.pt-demo-tab').forEach(x => x.classList.remove('active'));
-        t.classList.add('active');
-        renderDemo(t.dataset.demo);
+
+    function renderCats() {
+      catBar.innerHTML = '';
+      CATS.forEach(cat => {
+        const count = cat === 'Todos'
+          ? DRAWINGS.length
+          : cat === 'Favoritos'
+            ? DRAWINGS.filter(d => state.favs.has(d.id)).length
+            : DRAWINGS.filter(d => d.cat === cat).length;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cat-pill' + (state.cat === cat ? ' active' : '');
+        btn.style.setProperty('--pill-color', CAT_META[cat].color);
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', state.cat === cat ? 'true' : 'false');
+        btn.innerHTML = `${cat} <span class="count">${count}</span>`;
+        btn.onclick = () => {
+          state.cat = cat;
+          renderCats();
+          renderCards();
+          chime(460, 0.05);
+        };
+        catBar.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      cardsGrid.innerHTML = '';
+      const list = filteredDrawings();
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.innerHTML = `
+          <h3>${state.cat === 'Favoritos' ? 'Nenhum favorito ainda' : 'Nenhum desenho encontrado'}</h3>
+          <p>${state.cat === 'Favoritos' ? 'Toque na estrelinha de qualquer desenho para salvá-lo aqui.' : 'Tente buscar outra palavra ou veja todos os desenhos.'}</p>
+          <button type="button" class="btn btn-primary btn-sm" id="resetFilterBtn">Ver todos os desenhos</button>
+        `;
+        cardsGrid.appendChild(empty);
+        $('resetFilterBtn').onclick = () => {
+          state.cat = 'Todos';
+          state.query = '';
+          searchInput.value = '';
+          searchClear.classList.remove('visible');
+          renderCats();
+          renderCards();
+        };
+        return;
+      }
+
+      list.forEach(d => {
+        const card = document.createElement('div');
+        card.className = 'draw-card';
+        card.style.setProperty('--card-accent', d.accent);
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `Colorir ${d.name}`);
+
+        const isFav = state.favs.has(d.id);
+        const media = d.type === 'svg'
+          ? d.svg
+          : `<img src="${d.src}" alt="${d.name}" loading="lazy" />`;
+        const badge = d.badge ? `<span class="card-badge">${d.badge}</span>` : '';
+
+        card.innerHTML = `
+          <div class="card-media">
+            ${badge}
+            <button type="button" class="fav-btn ${isFav ? 'active' : ''}" aria-label="${isFav ? 'Remover dos favoritos' : 'Favoritar'}">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
+            </button>
+            ${media}
+          </div>
+          <div class="card-footer">
+            <span class="card-title">${d.name}</span>
+            <span class="card-cta">Pintar <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+          </div>
+        `;
+
+        const favBtn = card.querySelector('.fav-btn');
+        favBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (state.favs.has(d.id)) state.favs.delete(d.id);
+          else state.favs.add(d.id);
+          saveFavs();
+          renderCats();
+          renderCards();
+          chime(state.favs.has(d.id) ? 680 : 380, 0.06);
+        });
+
+        card.addEventListener('click', () => openStudio(d.id));
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openStudio(d.id); }
+        });
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // Search
+    searchInput.addEventListener('input', () => {
+      state.query = searchInput.value;
+      searchClear.classList.toggle('visible', state.query.length > 0);
+      if (!viewHome.classList.contains('view-hidden')) {
+        renderCards();
+      } else if (state.query.trim()) {
+        closeStudio(false);
+        renderCards();
+      }
+    });
+    searchClear.addEventListener('click', () => {
+      state.query = '';
+      searchInput.value = '';
+      searchClear.classList.remove('visible');
+      renderCards();
+      searchInput.focus();
+    });
+
+    // Studio Open / Close
+    function openStudio(id, pushHash = true) {
+      const d = DRAWINGS.find(x => x.id === id) || DRAWINGS[0];
+      state.drawing = d;
+      state.undoStack = [];
+      state.redoStack = [];
+      state.zoom = 1;
+      state.rasterMask = null;
+      resetClearButton();
+      applyZoom();
+      updateHistoryBtns();
+
+      viewHome.classList.add('view-hidden');
+      viewStudio.classList.remove('view-hidden');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+
+      $('studioTitle').textContent = d.name;
+      $('studioCatTag').textContent = d.cat;
+      $('studioCatTag').style.background = d.accent;
+      $('studioMission').textContent = d.mission;
+
+      // Prepare Reference Card ("Guia de Cores")
+      const refPreview = $('refPreview');
+      if (d.ref) {
+        refPreview.innerHTML = `<img src="${d.ref}" alt="Guia de cores de ${d.name}" />`;
+      } else if (d.type === 'svg') {
+        refPreview.innerHTML = d.svg;
+      } else {
+        refPreview.innerHTML = `<img src="${d.src}" alt="${d.name}" />`;
+      }
+
+      // Reset layers
+      pctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      svgLayer.innerHTML = '';
+
+      if (d.type === 'svg') {
+        rasterLineOverlay.style.display = 'none';
+        rasterLineOverlay.src = '';
+        svgLayer.style.display = 'block';
+        svgLayer.innerHTML = d.svg;
+        attachSvgBucketHandlers();
+        setTool(state.tool);
+      } else {
+        svgLayer.style.display = 'none';
+        rasterLineOverlay.style.display = 'block';
+        rasterLineOverlay.src = d.src;
+        // Fill base canvas pure white
+        pctx.fillStyle = '#FFFFFF';
+        pctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        buildRasterMask(d.src);
+        setTool(state.tool);
+      }
+
+      resizeConfetti();
+      if (pushHash) {
+        try { history.replaceState(null, '', '#pintar=' + encodeURIComponent(d.id)); } catch {}
+      }
+      chime(500, 0.06);
+    }
+
+    function closeStudio(scrollTop = true) {
+      viewStudio.classList.add('view-hidden');
+      viewHome.classList.remove('view-hidden');
+      $('refFloat').classList.remove('open');
+      brushCursor.classList.remove('visible');
+      try { history.replaceState(null, '', '#inicio'); } catch {}
+      if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function buildRasterMask(src) {
+      const img = new Image();
+      img.onload = () => {
+        state.rasterImg = img;
+        const off = document.createElement('canvas');
+        off.width = CANVAS_W;
+        off.height = CANVAS_H;
+        const octx = off.getContext('2d', { willReadFrequently: true });
+        octx.fillStyle = '#FFFFFF';
+        octx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+        octx.drawImage(img, 0, 0, CANVAS_W, CANVAS_H);
+        const data = octx.getImageData(0, 0, CANVAS_W, CANVAS_H).data;
+        const mask = new Uint8Array(CANVAS_W * CANVAS_H);
+        for (let i = 0; i < CANVAS_W * CANVAS_H; i++) {
+          const lum = data[i * 4] * 0.299 + data[i * 4 + 1] * 0.587 + data[i * 4 + 2] * 0.114;
+          mask[i] = lum < 190 ? 1 : 0;
+        }
+        state.rasterMask = mask;
+      };
+      img.src = src;
+    }
+
+    // Fast non-recursive scanline flood-fill for raster drawings
+    function rasterFloodFill(startX, startY, hexColor) {
+      if (!state.rasterMask) return false;
+      const sx = Math.floor(startX);
+      const sy = Math.floor(startY);
+      if (sx < 0 || sy < 0 || sx >= CANVAS_W || sy >= CANVAS_H) return false;
+      if (state.rasterMask[sy * CANVAS_W + sx] === 1) return false;
+
+      const imgData = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+      const d = imgData.data;
+      const [fr, fg, fb] = hexToRgb(hexColor);
+      const startIdx = (sy * CANVAS_W + sx) * 4;
+      const tr = d[startIdx], tg = d[startIdx + 1], tb = d[startIdx + 2];
+      if (Math.abs(tr - fr) < 3 && Math.abs(tg - fg) < 3 && Math.abs(tb - fb) < 3) return false;
+
+      const visited = new Uint8Array(CANVAS_W * CANVAS_H);
+      const mask = state.rasterMask;
+      const stack = [sx, sy];
+
+      function canFill(x, y) {
+        const p = y * CANVAS_W + x;
+        if (visited[p] || mask[p] === 1) return false;
+        const i = p * 4;
+        return Math.abs(d[i] - tr) <= 28 && Math.abs(d[i + 1] - tg) <= 28 && Math.abs(d[i + 2] - tb) <= 28;
+      }
+
+      while (stack.length > 0) {
+        const y = stack.pop();
+        let x = stack.pop();
+        while (x > 0 && canFill(x - 1, y)) x--;
+        let spanUp = false;
+        let spanDown = false;
+        while (x < CANVAS_W && canFill(x, y)) {
+          const p = y * CANVAS_W + x;
+          visited[p] = 1;
+          const i = p * 4;
+          d[i] = fr;
+          d[i + 1] = fg;
+          d[i + 2] = fb;
+          d[i + 3] = 255;
+
+          if (y > 0) {
+            if (canFill(x, y - 1)) {
+              if (!spanUp) { stack.push(x, y - 1); spanUp = true; }
+            } else spanUp = false;
+          }
+          if (y < CANVAS_H - 1) {
+            if (canFill(x, y + 1)) {
+              if (!spanDown) { stack.push(x, y + 1); spanDown = true; }
+            } else spanDown = false;
+          }
+          x++;
+        }
+      }
+
+      // 1px soft bleed into anti-aliased edge so no white halo sits next to outlines
+      const out = new Uint8ClampedArray(d);
+      for (let y = 1; y < CANVAS_H - 1; y++) {
+        for (let x = 1; x < CANVAS_W - 1; x++) {
+          const p = y * CANVAS_W + x;
+          if (mask[p] === 1 && (visited[p - 1] || visited[p + 1] || visited[p - CANVAS_W] || visited[p + CANVAS_W])) {
+            const i = p * 4;
+            out[i] = fr; out[i + 1] = fg; out[i + 2] = fb; out[i + 3] = 255;
+          }
+        }
+      }
+      imgData.data.set(out);
+      pctx.putImageData(imgData, 0, 0);
+      return true;
+    }
+
+    // Undo / Redo helpers
+    function pushHistory(entry) {
+      state.undoStack.push(entry);
+      if (state.undoStack.length > 40) state.undoStack.shift();
+      state.redoStack = [];
+      updateHistoryBtns();
+    }
+    function updateHistoryBtns() {
+      $('undoBtn').disabled = state.undoStack.length === 0;
+      $('redoBtn').disabled = state.redoStack.length === 0;
+    }
+
+    function applyHistoryState(entry, dir) {
+      if (entry.type === 'fill') {
+        entry.el.setAttribute('fill', dir === 'undo' ? entry.prev : entry.next);
+      } else if (entry.type === 'canvas') {
+        pctx.putImageData(dir === 'undo' ? entry.before : entry.after, 0, 0);
+      }
+    }
+
+    $('undoBtn').onclick = () => {
+      if (!state.undoStack.length) return;
+      const entry = state.undoStack.pop();
+      applyHistoryState(entry, 'undo');
+      state.redoStack.push(entry);
+      updateHistoryBtns();
+      chime(340, 0.05);
+    };
+
+    $('redoBtn').onclick = () => {
+      if (!state.redoStack.length) return;
+      const entry = state.redoStack.pop();
+      applyHistoryState(entry, 'redo');
+      state.undoStack.push(entry);
+      updateHistoryBtns();
+      chime(520, 0.05);
+    };
+
+    // SVG Bucket handlers
+    function attachSvgBucketHandlers() {
+      svgLayer.querySelectorAll('[data-fill]').forEach(el => {
+        el.addEventListener('pointerdown', (e) => {
+          if (state.tool !== 'bucket') return;
+          e.stopPropagation();
+          const prev = el.getAttribute('fill') || '#FFFFFF';
+          if (prev.toLowerCase() === state.color.toLowerCase()) return;
+          el.setAttribute('fill', state.color);
+          pushHistory({ type: 'fill', el, prev, next: state.color });
+          chime(500 + Math.random() * 140, 0.06, 'triangle');
+        });
+      });
+    }
+
+    // Palette
+    function renderPalette() {
+      const grid = $('paletteGrid');
+      grid.innerHTML = '';
+      PALETTE.forEach(hex => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'swatch' + (state.color.toUpperCase() === hex.toUpperCase() ? ' active' : '');
+        b.style.background = hex;
+        b.setAttribute('aria-label', `Cor ${hex}`);
+        b.title = hex;
+        b.onclick = () => {
+          state.color = hex;
+          if (state.tool === 'eraser') setTool('brush');
+          document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+          b.classList.add('active');
+          $('activeColorDot').style.background = hex;
+          $('activeColorHex').textContent = hex;
+          updateCursorStyle();
+          chime(580, 0.04);
+        };
+        grid.appendChild(b);
+      });
+      $('activeColorDot').style.background = state.color;
+      $('activeColorHex').textContent = state.color;
+    }
+
+    // Tools
+    function setTool(tool) {
+      state.tool = tool;
+      document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
+      $('stampsRow').classList.toggle('visible', tool === 'stamp');
+      $('sizesBlock').style.display = tool === 'bucket' ? 'none' : 'block';
+
+      const isSvgBucket = state.drawing && state.drawing.type === 'svg' && tool === 'bucket';
+      svgLayer.classList.toggle('bucket-mode', isSvgBucket);
+      paintCanvas.style.pointerEvents = isSvgBucket ? 'none' : 'auto';
+      updateCursorStyle();
+    }
+
+    function updateCursorStyle() {
+      let sz = Math.max(14, state.size);
+      let bg = state.color;
+      if (state.tool === 'bucket') { sz = 20; bg = state.color; }
+      else if (state.tool === 'eraser') { sz = Math.max(16, state.size); bg = '#FFFFFF'; }
+      else if (state.tool === 'rainbow') { bg = 'conic-gradient(#FF5A5F,#FFD43B,#51CF66,#339AF0,#9775FA,#FF5A5F)'; }
+      else if (state.tool === 'stamp') { sz = 26; bg = state.color; }
+      brushCursorRing.style.width = `${sz}px`;
+      brushCursorRing.style.height = `${sz}px`;
+      brushCursorRing.style.background = bg;
+    }
+
+    document.querySelectorAll('.tool-btn').forEach(btn => {
+      btn.onclick = () => { setTool(btn.dataset.tool); chime(450, 0.05); };
+    });
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.size = Number(btn.dataset.size);
+        document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        updateCursorStyle();
+        chime(410, 0.04);
       };
     });
-    renderDemo('borboleta');
-
-    // Instant Sample Download + Smooth Redirect to Tripwire Sales Page
-    document.getElementById('ptOptinForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('ptName').value.trim();
-      const email = document.getElementById('ptEmail').value.trim();
-      if (!email || !email.includes('@')) return;
-      try {
-        sessionStorage.setItem('pt_nome', name);
-        sessionStorage.setItem('pt_email', email);
-      } catch (err) {}
-      const a = document.createElement('a');
-      a.href = './amostra-gratis.pdf';
-      a.download = 'Amostra-Gratis-Pequeno-Traco-8-Pags.pdf';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      document.getElementById('ptSuccess').style.display = 'block';
-      setTimeout(() => { window.location.href = './kit-completo.html'; }, 1400);
+    document.querySelectorAll('.stamp-btn').forEach(btn => {
+      btn.onclick = () => {
+        state.stamp = btn.dataset.stamp;
+        document.querySelectorAll('.stamp-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        chime(620, 0.05);
+      };
     });
+
+    // Pointer coordinate mapping into exact 800x600 paintCanvas space
+    function getCanvasPt(e) {
+      const rect = paintCanvas.getBoundingClientRect();
+      return {
+        x: ((e.clientX - rect.left) / rect.width) * CANVAS_W,
+        y: ((e.clientY - rect.top) / rect.height) * CANVAS_H
+      };
+    }
+
+    // Custom brush cursor tracking
+    viewport.addEventListener('pointerenter', () => {
+      if (window.matchMedia('(pointer: fine)').matches) {
+        viewport.classList.add('custom-cursor');
+        brushCursor.classList.add('visible');
+      }
+    });
+    viewport.addEventListener('pointerleave', () => {
+      viewport.classList.remove('custom-cursor');
+      brushCursor.classList.remove('visible');
+    });
+    viewport.addEventListener('pointermove', (e) => {
+      const vr = viewport.getBoundingClientRect();
+      brushCursor.style.left = `${e.clientX - vr.left}px`;
+      brushCursor.style.top = `${e.clientY - vr.top}px`;
+    });
+
+    // Authored Vector Canvas Stamps (zero raw emojis!)
+    function drawStamp(ctx, type, x, y, r, color) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = color;
+      ctx.strokeStyle = '#23201D';
+      ctx.lineWidth = Math.max(2, r * 0.12);
+      ctx.lineJoin = 'round';
+
+      if (type === 'star') {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r : r * 0.45;
+          const a = (Math.PI / 5) * i - Math.PI / 2;
+          if (i === 0) ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad);
+          else ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+        }
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (type === 'heart') {
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.85);
+        ctx.bezierCurveTo(-r * 1.15, r * 0.1, -r * 1.05, -r * 0.9, 0, -r * 0.28);
+        ctx.bezierCurveTo(r * 1.05, -r * 0.9, r * 1.15, r * 0.1, 0, r * 0.85);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      } else if (type === 'flower') {
+        for (let i = 0; i < 5; i++) {
+          const a = (Math.PI * 2 / 5) * i - Math.PI / 2;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * r * 0.52, Math.sin(a) * r * 0.52, r * 0.36, 0, Math.PI * 2);
+          ctx.fill(); ctx.stroke();
+        }
+        ctx.fillStyle = '#FFD43B';
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.28, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      } else if (type === 'sun') {
+        for (let i = 0; i < 8; i++) {
+          const a = (Math.PI / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r * 0.58, Math.sin(a) * r * 0.58);
+          ctx.lineTo(Math.cos(a) * r * 0.98, Math.sin(a) * r * 0.98);
+          ctx.lineWidth = Math.max(3, r * 0.16);
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = color;
+          ctx.stroke();
+        }
+        ctx.lineWidth = Math.max(2, r * 0.12);
+        ctx.strokeStyle = '#23201D';
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.48, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // Canvas Pointer Drawing
+    let isDrawing = false;
+    let lastPt = null;
+    let strokeBefore = null;
+
+    function drawStroke(from, to) {
+      pctx.save();
+      pctx.lineCap = 'round';
+      pctx.lineJoin = 'round';
+      pctx.lineWidth = state.size * 1.15;
+
+      if (state.tool === 'eraser') {
+        if (state.drawing.type === 'raster') {
+          pctx.globalCompositeOperation = 'source-over';
+          pctx.strokeStyle = '#FFFFFF';
+        } else {
+          pctx.globalCompositeOperation = 'destination-out';
+          pctx.strokeStyle = 'rgba(0,0,0,1)';
+        }
+      } else if (state.tool === 'rainbow') {
+        pctx.globalCompositeOperation = 'source-over';
+        state.hue = (state.hue + 6) % 360;
+        pctx.strokeStyle = `hsl(${state.hue}, 82%, 52%)`;
+      } else {
+        pctx.globalCompositeOperation = 'source-over';
+        pctx.strokeStyle = state.color;
+      }
+
+      pctx.beginPath();
+      pctx.moveTo(from.x, from.y);
+      pctx.lineTo(to.x, to.y);
+      pctx.stroke();
+      pctx.restore();
+    }
+
+    paintCanvas.addEventListener('pointerdown', (e) => {
+      if (!state.drawing) return;
+      const pt = getCanvasPt(e);
+
+      // Raster flood-fill
+      if (state.tool === 'bucket' && state.drawing.type === 'raster') {
+        const before = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+        const changed = rasterFloodFill(pt.x, pt.y, state.color);
+        if (changed) {
+          const after = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+          pushHistory({ type: 'canvas', before, after });
+          chime(500 + Math.random() * 140, 0.06, 'triangle');
+        }
+        return;
+      }
+
+      if (state.tool === 'bucket') return;
+
+      strokeBefore = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+
+      if (state.tool === 'stamp') {
+        drawStamp(pctx, state.stamp, pt.x, pt.y, Math.max(24, state.size * 1.9), state.color);
+        const after = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+        pushHistory({ type: 'canvas', before: strokeBefore, after });
+        strokeBefore = null;
+        chime(720, 0.07);
+        return;
+      }
+
+      isDrawing = true;
+      lastPt = pt;
+      paintCanvas.setPointerCapture(e.pointerId);
+      drawStroke(pt, pt);
+    });
+
+    paintCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing) return;
+      const pt = getCanvasPt(e);
+      drawStroke(lastPt, pt);
+      lastPt = pt;
+    });
+
+    function finishStroke() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      lastPt = null;
+      if (strokeBefore) {
+        const after = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+        pushHistory({ type: 'canvas', before: strokeBefore, after });
+        strokeBefore = null;
+      }
+    }
+    paintCanvas.addEventListener('pointerup', finishStroke);
+    paintCanvas.addEventListener('pointercancel', finishStroke);
+
+    // Clear (2-click inline confirmation!)
+    let clearTimer = null;
+    function resetClearButton() {
+      state.clearArmed = false;
+      $('clearBtn').classList.remove('btn-danger-confirm');
+      $('clearBtn').classList.add('btn-ghost');
+      $('clearBtnLabel').textContent = 'Limpar Tudo';
+      clearTimeout(clearTimer);
+    }
+    $('clearBtn').onclick = () => {
+      if (!state.clearArmed) {
+        state.clearArmed = true;
+        $('clearBtn').classList.remove('btn-ghost');
+        $('clearBtn').classList.add('btn-danger-confirm');
+        $('clearBtnLabel').textContent = 'Confirmar?';
+        clearTimer = setTimeout(resetClearButton, 3500);
+        return;
+      }
+      resetClearButton();
+      if (state.drawing.type === 'svg') {
+        svgLayer.querySelectorAll('[data-fill]').forEach(el => el.setAttribute('fill', '#FFFFFF'));
+        pctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      } else {
+        pctx.fillStyle = '#FFFFFF';
+        pctx.fillRect(0, 0, CANVAS_W, CANVAS_H);
+      }
+      state.undoStack = [];
+      state.redoStack = [];
+      updateHistoryBtns();
+      chime(300, 0.08);
+      showToast('Folha limpinha! Pronto para pintar de novo.');
+    };
+
+    // Zoom
+    function applyZoom() {
+      zoomInner.style.transform = `scale(${state.zoom})`;
+      $('zoomVal').textContent = `${Math.round(state.zoom * 100)}%`;
+    }
+    $('zoomInBtn').onclick = () => { state.zoom = Math.min(2, +(state.zoom + 0.25).toFixed(2)); applyZoom(); };
+    $('zoomOutBtn').onclick = () => { state.zoom = Math.max(1, +(state.zoom - 0.25).toFixed(2)); applyZoom(); };
+
+    // Reference Guide Toggle
+    $('refToggleBtn').onclick = () => { $('refFloat').classList.toggle('open'); chime(540, 0.05); };
+    $('refCloseBtn').onclick = () => { $('refFloat').classList.remove('open'); };
+
+    // Fullscreen
+    $('fullscreenBtn').onclick = () => {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      else $('stageCard').requestFullscreen?.().catch(() => {});
+    };
+
+    // Sound toggle
+    $('soundBtn').onclick = () => {
+      state.sound = !state.sound;
+      $('soundIco').innerHTML = state.sound
+        ? '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>'
+        : '<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6M17 9l6 6"/>';
+      showToast(state.sound ? 'Som ligado' : 'Som desligado');
+    };
+
+    // Prev / Next Drawing
+    function stepDrawing(delta) {
+      const idx = DRAWINGS.findIndex(d => d.id === state.drawing.id);
+      const next = DRAWINGS[(idx + delta + DRAWINGS.length) % DRAWINGS.length];
+      openStudio(next.id);
+    }
+    $('prevBtn').onclick = () => stepDrawing(-1);
+    $('nextBtn').onclick = () => stepDrawing(1);
+    $('backHomeBtn').onclick = () => closeStudio(true);
+    $('brandHome').onclick = (e) => { e.preventDefault(); closeStudio(true); };
+    $('paintCarameloBtn').onclick = () => openStudio('caramelo-bairro');
+
+    document.querySelectorAll('[data-go]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        const target = el.dataset.go;
+        if (!viewStudio.classList.contains('view-hidden')) {
+          e.preventDefault();
+          closeStudio(false);
+          setTimeout(() => {
+            const node = target === 'galeria' ? $('galeria') : target === 'hq' ? $('hq-caramelo') : $('kit-completo');
+            node?.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        } else if (target === 'galeria') {
+          $('galeria').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+
+    // Print A4
+    $('printBtn').onclick = () => { chime(500, 0.05); window.print(); };
+
+    // Confetti Celebration
+    function resizeConfetti() {
+      const r = viewport.getBoundingClientRect();
+      confettiCanvas.width = Math.max(1, Math.round(r.width));
+      confettiCanvas.height = Math.max(1, Math.round(r.height));
+    }
+    window.addEventListener('resize', resizeConfetti);
+
+    let confAnim = null;
+    function fireConfetti() {
+      resizeConfetti();
+      const w = confettiCanvas.width, h = confettiCanvas.height;
+      const cols = ['#D95D39', '#E5A424', '#3E734E', '#2B749B', '#C85A77', '#7A63B5'];
+      const pieces = Array.from({ length: 90 }, () => ({
+        x: w * 0.5 + (Math.random() - 0.5) * 140,
+        y: h * 0.48,
+        vx: (Math.random() - 0.5) * 11,
+        vy: -Math.random() * 11 - 3,
+        size: 6 + Math.random() * 7,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.24,
+        color: cols[Math.floor(Math.random() * cols.length)],
+        life: 1
+      }));
+      cancelAnimationFrame(confAnim);
+      function tick() {
+        cctx.clearRect(0, 0, w, h);
+        let alive = false;
+        pieces.forEach(p => {
+          p.vy += 0.28; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.013;
+          if (p.life > 0) {
+            alive = true;
+            cctx.save();
+            cctx.globalAlpha = Math.max(0, p.life);
+            cctx.translate(p.x, p.y);
+            cctx.rotate(p.rot);
+            cctx.fillStyle = p.color;
+            cctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            cctx.restore();
+          }
+        });
+        if (alive) confAnim = requestAnimationFrame(tick);
+      }
+      tick();
+    }
+
+    $('finishBtn').onclick = () => {
+      fireConfetti();
+      chime(523, 0.12);
+      setTimeout(() => chime(659, 0.12), 110);
+      setTimeout(() => chime(784, 0.2), 220);
+      showToast('Parabéns! Sua obra de arte ficou incrível!');
+    };
+
+    // High-Res PNG Export (1600x1200)
+    $('downloadBtn').onclick = () => {
+      const W = 1600, H = 1200;
+      const out = document.createElement('canvas');
+      out.width = W; out.height = H;
+      const octx = out.getContext('2d');
+      octx.fillStyle = '#FFFFFF';
+      octx.fillRect(0, 0, W, H);
+
+      const finish = () => {
+        const a = document.createElement('a');
+        a.download = `pequeno-traco-${state.drawing.id}.png`;
+        a.href = out.toDataURL('image/png');
+        a.click();
+        chime(660, 0.09);
+        showToast('Desenho salvo em PNG!');
+      };
+
+      if (state.drawing.type === 'svg') {
+        const svgEl = svgLayer.querySelector('svg');
+        const xml = new XMLSerializer().serializeToString(svgEl);
+        const blob = new Blob([xml], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          octx.drawImage(img, 0, 0, W, H);
+          octx.drawImage(paintCanvas, 0, 0, W, H);
+          URL.revokeObjectURL(url);
+          finish();
+        };
+        img.src = url;
+      } else {
+        octx.drawImage(paintCanvas, 0, 0, W, H);
+        if (state.rasterImg) {
+          octx.globalCompositeOperation = 'multiply';
+          octx.drawImage(state.rasterImg, 0, 0, W, H);
+          octx.globalCompositeOperation = 'source-over';
+        }
+        finish();
+      }
+    };
+
+    // Init & deep-link support
+    renderCats();
+    renderCards();
+    renderPalette();
+
+    const hash = decodeURIComponent(location.hash || '');
+    if (hash.startsWith('#pintar=')) {
+      const id = hash.slice('#pintar='.length);
+      if (DRAWINGS.some(d => d.id === id)) openStudio(id, false);
+    }
   })();
   </script>
 </body>
