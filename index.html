@@ -1540,9 +1540,320 @@
       .swatch { max-width: 36px; }
     }
 
+
+    /* v3: Top Promo Offer Strip */
+    .promo-strip {
+      background: #23201D;
+      color: #FFFFFF;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.85rem;
+      line-height: 1.35;
+      position: relative;
+      z-index: 65;
+    }
+    .promo-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      padding: 8px 16px;
+      text-align: center;
+    }
+    .promo-strip-text {
+      color: #F7F2E8;
+      font-weight: 500;
+    }
+    .promo-strip-text strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .promo-price {
+      color: #FFD43B;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .promo-price s {
+      color: #C4BCB0;
+      font-weight: 400;
+      margin-right: 4px;
+    }
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--terra);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.2s var(--ease), transform 0.2s var(--ease);
+    }
+    .promo-btn:hover { background: #E36B46; transform: translateY(-1px); }
+
+    /* v3: Bold Bottom CTA Banner above footer */
+    .cta-final-section {
+      padding: 12px 0 46px;
+    }
+    .cta-final-card {
+      background: linear-gradient(135deg, #23201D 0%, #342B24 100%);
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: 40px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-final-card h2 {
+      margin: 0 auto 12px;
+      max-width: 24ch;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+    .cta-final-card p {
+      margin: 0 auto 24px;
+      max-width: 60ch;
+      font-size: 1rem;
+      line-height: 1.58;
+      color: #E5DED2;
+    }
+    .cta-final-card strong { color: #FFD43B; font-weight: 700; }
+    .cta-final-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .cta-final-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .cta-final-secondary:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-1px);
+    }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      font-size: 0.85rem;
+      color: #DDD4C5;
+    }
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-item .ico { color: #FFD43B; }
+
+    /* v3: Auto-opening Clube do Caramelo chat widget */
+    .caramelo-chat {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .chat-panel {
+      width: 318px;
+      max-width: calc(100vw - 28px);
+      background: #FFFFFF;
+      border: 2px solid #F1D388;
+      border-radius: 20px;
+      box-shadow: 0 18px 46px rgba(35, 32, 29, 0.22);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(18px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease), transform 0.28s var(--ease);
+    }
+    .caramelo-chat.open .chat-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .chat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      background: #FFF9E9;
+      border-bottom: 1px solid #F3E2B5;
+    }
+    .chat-head-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .chat-avatar-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
+    .chat-avatar-wrap img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(35, 32, 29, 0.14);
+    }
+    .chat-online-dot {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #2F9E44;
+      border: 2px solid #FFFFFF;
+    }
+    .chat-title {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.94rem;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .chat-status {
+      font-size: 0.72rem;
+      color: var(--sage);
+      font-weight: 600;
+    }
+    .chat-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(35, 32, 29, 0.1);
+      background: #FFFFFF;
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .chat-close:hover { background: var(--surface-warm); }
+    .chat-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      background: #FFFDF9;
+    }
+    .chat-bubble {
+      background: #F4EFE4;
+      color: var(--ink);
+      border-radius: 14px 14px 14px 4px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .chat-bubble--lead {
+      background: #FFF4D6;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #23201D;
+    }
+    .chat-actions {
+      display: grid;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .chat-launcher {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 2px solid #F1D388;
+      border-radius: var(--radius-pill);
+      background: #FFFFFF;
+      color: var(--ink);
+      padding: 6px 14px 6px 6px;
+      box-shadow: 0 10px 26px rgba(35, 32, 29, 0.18);
+      cursor: pointer;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+    .chat-launcher:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(35, 32, 29, 0.22); }
+    .chat-launcher img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .chat-badge {
+      position: absolute;
+      top: -4px;
+      right: -2px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--terra);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      border: 2px solid #FFFFFF;
+    }
+    .caramelo-chat.open .chat-launcher { display: none; }
+    .caramelo-chat.open .chat-badge { display: none; }
+    @media (min-width: 641px) {
+      .site-footer { padding-right: 190px; }
+    }
+
+    @media (max-width: 640px) {
+      .promo-strip { font-size: 0.77rem; }
+      .promo-strip-inner { padding: 7px 10px; gap: 6px 8px; }
+      .cta-final-card { padding: 30px 18px; border-radius: 20px; }
+      .caramelo-chat { right: 12px; bottom: 12px; }
+      .chat-panel { width: calc(100vw - 24px); }
+    }
+
+    @media print {
+      .promo-strip, .caramelo-chat, .cta-final-section { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
+  <!-- Top Promo Offer Strip -->
+  <div class="promo-strip" id="promoStrip">
+    <div class="container promo-strip-inner">
+      <span class="promo-strip-text">
+        <strong>Oferta de Lançamento:</strong> Tenha acesso a <strong>40 págs A4 + HQ Caramelo (16 págs) + 23 desenhos online</strong> —
+        <span class="promo-price"><s>R$ 59,90</s> por R$ 19,90</span>
+      </span>
+      <a class="promo-btn" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+        Garantir Oferta
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+
   <!-- Sticky Topbar -->
   <header class="topbar">
     <div class="container topbar-inner">
@@ -1557,7 +1868,7 @@
 
       <div class="search-wrap" role="search">
         <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input class="search-input" id="searchInput" type="search" placeholder="Buscar: leão, dino, caramelo..." aria-label="Buscar desenhos para colorir" />
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar: leão, dino..." aria-label="Buscar desenhos para colorir" />
         <button class="search-clear" id="searchClear" type="button" aria-label="Limpar busca">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
@@ -1596,7 +1907,7 @@
     <section class="container showcase-section" id="hq-caramelo">
       <div class="hq-banner">
         <div class="hq-cover">
-          <img src="img/hq-caramelo-capa.jpg" alt="Capa da história em quadrinhos Caramelo: O Herói Sem Pedigree" loading="lazy" />
+          <img src="img/hq-caramelo-capa.jpg" alt="Capa da história em quadrinhos Caramelo: O Herói Sem Pedigree" />
         </div>
         <div class="hq-content">
           <h2>Caramelo: O Herói Sem Pedigree</h2>
@@ -1644,7 +1955,7 @@
         </div>
         <div class="kit-visuals">
           <div class="kit-img-main">
-            <img src="img/mockup-kit.jpg" alt="Mockup do Kit Completo Pequeno Traço de 40 páginas" loading="lazy" />
+            <img src="img/mockup-kit.jpg" alt="Mockup do Kit Completo Pequeno Traço de 40 páginas" />
           </div>
           <div class="bump-row">
             <img src="img/mockup-bump.jpg" alt="Caderno Mãos Criativas" loading="lazy" />
@@ -1653,6 +1964,27 @@
               <span>24 páginas extras de coordenação motora, labirintos, pontilhados e quadro de rotina visual sem tela.</span>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+    <!-- Final Bottom CTA Banner -->
+    <section class="container cta-final-section" id="cta-final">
+      <div class="cta-final-card">
+        <h2>Tenha acesso completo hoje: 40 Páginas A4 + HQ Caramelo + 23 Desenhos Online</h2>
+        <p>Tudo pronto para imprimir em alta definição (300 DPI) com Guia de Cores em cada folha — mais acesso total sem anúncios no celular, tablet ou PC. De <s>R$ 59,90</s> por apenas <strong>R$ 19,90</strong> (pagamento único).</p>
+        <div class="cta-final-actions">
+          <a class="btn btn-primary btn-lg" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+            Quero Acesso Total + PDFs — R$ 19,90
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn cta-final-secondary btn-lg" href="https://salvador-felipee6.systeme.io/942c02b2" target="_blank" rel="noopener">
+            Baixar Amostra Grátis (8 Págs)
+          </a>
+        </div>
+        <div class="trust-strip">
+          <span class="trust-item"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>Entrega imediata por e-mail</span>
+          <span class="trust-item"><svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Pix, Cartão ou Apple Pay</span>
+          <span class="trust-item"><svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>Garantia incondicional de 7 dias</span>
         </div>
       </div>
     </section>
@@ -1895,6 +2227,44 @@
       <p class="modal-sub">Use como inspiração para escolher as cores — ou invente sua própria versão!</p>
       <div class="ref-modal-body" id="refModalBody"></div>
     </div>
+  </div>
+
+  <!-- Auto-Opening Clube do Caramelo Chat -->
+  <div class="caramelo-chat" id="carameloChat" aria-live="polite">
+    <div class="chat-panel" role="dialog" aria-label="Clube do Caramelo">
+      <div class="chat-head">
+        <div class="chat-head-left">
+          <div class="chat-avatar-wrap">
+            <img src="img/hq-caramelo-capa.jpg" alt="Caramelo" />
+            <span class="chat-online-dot"></span>
+          </div>
+          <div>
+            <div class="chat-title">Clube do Caramelo</div>
+            <div class="chat-status">Online agora</div>
+          </div>
+        </div>
+        <button type="button" class="chat-close" id="chatCloseBtn" aria-label="Fechar conversa">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="chat-body">
+        <div class="chat-bubble chat-bubble--lead">Tenha acesso a uma história de aventura com conhecimento e muita cor!</div>
+        <div class="chat-bubble">Leve a HQ completa do <strong>Caramelo</strong> (8 capítulos para ler e colorir) + <strong>40 páginas A4</strong> em 300 DPI + todos os <strong>23 desenhos online</strong> por apenas <strong>R$ 19,90</strong>.</div>
+        <div class="chat-actions">
+          <a class="btn btn-primary btn-sm" href="https://pay.kiwify.com.br/ST0ZLQx" target="_blank" rel="noopener">
+            Quero a História + Kit (R$ 19,90)
+          </a>
+          <button type="button" class="btn btn-secondary btn-sm" id="chatExploreHqBtn">
+            Conhecer a HQ
+          </button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="chat-launcher" id="chatLauncherBtn" aria-label="Abrir mensagem do Clube do Caramelo">
+      <img src="img/hq-caramelo-capa.jpg" alt="" />
+      <span>História do Caramelo</span>
+      <span class="chat-badge">1</span>
+    </button>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2569,12 +2939,16 @@
 
     function filteredDrawings() {
       const q = state.query.trim().toLowerCase();
-      return DRAWINGS.filter(d => {
+      const list = DRAWINGS.filter(d => {
         if (state.cat === 'Favoritos' && !state.favs.has(d.id)) return false;
         if (state.cat !== 'Todos' && state.cat !== 'Favoritos' && d.cat !== state.cat) return false;
         if (q && !(d.name.toLowerCase().includes(q) || d.cat.toLowerCase().includes(q))) return false;
         return true;
       });
+      if (!state.unlocked && state.cat === 'Todos') {
+        return [...list].sort((a, b) => Number(Boolean(b.free)) - Number(Boolean(a.free)));
+      }
+      return list;
     }
 
 
@@ -2606,6 +2980,9 @@
       $('headerVipPill')?.classList.toggle('view-hidden', !state.unlocked);
       $('footerMemberBtn')?.classList.toggle('view-hidden', state.unlocked);
       document.querySelector('.studio-upsell')?.classList.toggle('view-hidden', state.unlocked);
+      $('promoStrip')?.classList.toggle('view-hidden', state.unlocked);
+      $('cta-final')?.classList.toggle('view-hidden', state.unlocked);
+      $('carameloChat')?.classList.toggle('view-hidden', state.unlocked);
     }
 
     function openUnlockModal(drawingOrNull, reason = 'card') {
@@ -2812,6 +3189,7 @@
 
       viewHome.classList.add('view-hidden');
       viewStudio.classList.remove('view-hidden');
+      $('carameloChat')?.classList.remove('open');
       window.scrollTo({ top: 0, behavior: 'instant' });
 
       $('studioTitle').textContent = d.name;
@@ -3479,6 +3857,40 @@
         finish();
       }
     };
+
+    // v3: Preload kit mockup so modals never flash blank
+    try { const pre = new Image(); pre.src = 'img/mockup-kit.jpg'; } catch {}
+
+    // v3: Auto-opening Clube do Caramelo chat widget
+    const CHAT_DISMISS_KEY = 'pt_chat_dismissed_v1';
+    const chatEl = $('carameloChat');
+    const chatCloseBtn = $('chatCloseBtn');
+    const chatLauncherBtn = $('chatLauncherBtn');
+    const chatExploreHqBtn = $('chatExploreHqBtn');
+
+    if (chatCloseBtn && chatLauncherBtn && chatEl) {
+      chatCloseBtn.onclick = () => {
+        chatEl.classList.remove('open');
+        try { sessionStorage.setItem(CHAT_DISMISS_KEY, '1'); } catch {}
+      };
+      chatLauncherBtn.onclick = () => {
+        chatEl.classList.toggle('open');
+        chime(560, 0.05);
+      };
+      chatExploreHqBtn.onclick = () => {
+        chatEl.classList.remove('open');
+        try { sessionStorage.setItem(CHAT_DISMISS_KEY, '1'); } catch {}
+        if (!viewStudio.classList.contains('view-hidden')) closeStudio(false);
+        setTimeout(() => $('hq-caramelo')?.scrollIntoView({ behavior: 'smooth' }), 60);
+      };
+      setTimeout(() => {
+        let dismissed = false;
+        try { dismissed = sessionStorage.getItem(CHAT_DISMISS_KEY) === '1'; } catch {}
+        if (!state.unlocked && !dismissed && !viewHome.classList.contains('view-hidden')) {
+          chatEl.classList.add('open');
+        }
+      }, 3500);
+    }
 
     // Init & deep-link support
     syncVipUi();
