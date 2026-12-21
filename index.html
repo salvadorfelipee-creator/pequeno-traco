@@ -1837,6 +1837,201 @@
       .promo-strip, .caramelo-chat, .cta-final-section { display: none !important; }
     }
 
+
+    /* v4: Portal Upgrades (Zoom/Pan, Glitter, Stay-Inside, Voice, My Gallery, Chat Studio Fix) */
+    #carameloChat.in-studio { display: none !important; }
+    .canvas-viewport.pan-ready { cursor: grab !important; }
+    .canvas-viewport.pan-dragging { cursor: grabbing !important; }
+    .canvas-viewport.pan-ready .brush-cursor { display: none !important; }
+    .canvas-zoom-inner.is-dragging { transition: none !important; }
+
+    .zoom-val { cursor: pointer; user-select: none; padding: 0 2px; border-radius: 6px; }
+    .zoom-val:hover { background: var(--surface-warm); }
+    .zoom-btn.is-active {
+      background: var(--sky);
+      color: #FFFFFF;
+    }
+    .zoom-sep {
+      width: 1px;
+      height: 16px;
+      background: var(--line);
+      margin: 0 2px;
+    }
+
+    .tools-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+      gap: 6px;
+    }
+    .tool-btn[data-tool="glitter"].active {
+      background: linear-gradient(135deg, #D95D39 0%, #E5A424 100%);
+      border-color: #C98A09;
+      box-shadow: 0 5px 14px rgba(217, 93, 57, 0.28);
+    }
+
+    .stay-inside-wrap {
+      margin-top: 8px;
+    }
+    .stay-inside-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(35, 32, 29, 0.14);
+      background: #FAF8F4;
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s var(--ease), border-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .stay-inside-btn:hover { background: var(--surface-warm); }
+    .stay-inside-btn.active {
+      background: rgba(62, 115, 78, 0.11);
+      border-color: var(--sage);
+      color: var(--sage);
+    }
+    .stay-inside-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #B8B2A8;
+      flex-shrink: 0;
+    }
+    .stay-inside-btn.active .stay-inside-dot {
+      background: var(--sage);
+      box-shadow: 0 0 0 3px rgba(62, 115, 78, 0.18);
+    }
+
+    .gallery-nav-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .gallery-count-badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #D95D39;
+      color: #FFFFFF;
+      font-size: 0.66rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .gallery-count-badge:empty { display: none; }
+
+    .btn-icon-label.is-off {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    /* Gallery Modal (Digital Fridge) */
+    .gallery-modal-card {
+      max-width: 780px;
+      width: 100%;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+      max-height: 58vh;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .gallery-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(35, 32, 29, 0.12);
+      border-radius: 14px;
+      padding: 9px 9px 11px;
+      box-shadow: 0 6px 18px rgba(35, 32, 29, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+    }
+    .gallery-item::before {
+      content: "";
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #D95D39;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.18);
+    }
+    .gallery-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid rgba(35, 32, 29, 0.08);
+      background: #FFFFFF;
+      display: block;
+    }
+    .gallery-item-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gallery-item-date {
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+    }
+    .gallery-item-actions {
+      display: flex;
+      gap: 5px;
+      margin-top: 2px;
+    }
+    .gallery-item-actions .btn {
+      flex: 1;
+      padding: 6px 6px;
+      font-size: 0.7rem;
+      justify-content: center;
+    }
+    .gallery-del-btn {
+      flex: 0 0 auto !important;
+      padding: 6px 8px !important;
+      color: #B91C1C !important;
+    }
+    .gallery-empty {
+      text-align: center;
+      padding: 36px 20px;
+      background: #FAF8F4;
+      border: 1.5px dashed rgba(35, 32, 29, 0.16);
+      border-radius: 16px;
+      margin-top: 14px;
+    }
+    .gallery-empty p {
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      margin: 8px 0 0;
+    }
+
+    @media (max-width: 720px) {
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    }
+    @media (max-width: 440px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .stay-inside-wrap, .gallery-nav-btn { display: none !important; }
+    }
+
   </style>
 </head>
 <body>
@@ -1876,6 +2071,10 @@
 
       <nav class="nav-links" aria-label="Navegação principal">
         <button class="nav-link" type="button" data-go="galeria">Desenhos</button>
+        <button class="nav-link gallery-nav-btn" type="button" id="headerGalleryBtn" title="Minha Galeria (Geladeira Digital)">
+          Minha Galeria
+          <span class="gallery-count-badge" id="galleryCountBadge"></span>
+        </button>
         <a class="nav-link" href="#hq-caramelo" data-go="hq">HQ Caramelo</a>
         <a class="nav-link" href="#kit-completo" data-go="kit">Kit 40 Págs</a>
         <button type="button" class="member-link" id="headerMemberBtn">Já sou cliente</button>
@@ -2024,6 +2223,10 @@
           <button type="button" class="btn btn-ghost btn-sm" id="fullscreenBtn" title="Tela cheia">
             <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
           </button>
+          <button type="button" class="btn btn-ghost btn-sm btn-icon-label" id="voiceBtn" title="Voz educativa falando o nome das cores" aria-pressed="true">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+            Voz
+          </button>
           <button type="button" class="btn btn-ghost btn-sm" id="soundBtn" title="Ligar/desligar som">
             <svg class="ico ico-sm" id="soundIco" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
           </button>
@@ -2053,9 +2256,13 @@
               <button type="button" class="zoom-btn" id="zoomOutBtn" aria-label="Diminuir zoom">
                 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
               </button>
-              <span class="zoom-val" id="zoomVal">100%</span>
+              <span class="zoom-val" id="zoomVal" title="Clique para voltar ao 100%">100%</span>
               <button type="button" class="zoom-btn" id="zoomInBtn" aria-label="Aumentar zoom">
                 <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <span class="zoom-sep" id="panSep" style="display:none;"></span>
+              <button type="button" class="zoom-btn" id="panToggleBtn" title="Mover a folha com zoom" aria-label="Mover folha" style="display:none;">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-4 0v4"/><path d="M14 10V4a2 2 0 0 0-4 0v6"/><path d="M10 10.5V6a2 2 0 0 0-4 0v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
               </button>
             </div>
 
@@ -2082,6 +2289,10 @@
               </button>
             </div>
             <div class="action-group">
+              <button type="button" class="btn btn-secondary btn-sm" id="saveGalleryBtn" title="Salvar esta pintura na Minha Galeria">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                Salvar na Galeria
+              </button>
               <button type="button" class="btn btn-sage btn-sm" id="finishBtn">
                 <svg class="ico ico-sm" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
                 Terminei!
@@ -2122,6 +2333,10 @@
                 <svg class="ico" viewBox="0 0 24 24"><path d="M22 17a10 10 0 0 0-20 0"/><path d="M18 17a6 6 0 0 0-12 0"/><path d="M14 17a2 2 0 0 0-4 0"/></svg>
                 Giz
               </button>
+              <button type="button" class="tool-btn" data-tool="glitter" title="Pincel Glitter Mágico">
+                <svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6L12 3z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z"/><path d="M5 16l.6 1.4L7 18l-1.4.6L5 20l-.6-1.4L3 18l1.4-.6L5 16z"/></svg>
+                Glitter
+              </button>
               <button type="button" class="tool-btn" data-tool="eraser" title="Borracha">
                 <svg class="ico" viewBox="0 0 24 24"><path d="m7 21-4.3-4.3a2 2 0 0 1 0-2.8L14 2.6a2 2 0 0 1 2.8 0l4.6 4.6a2 2 0 0 1 0 2.8L10 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
                 Borracha
@@ -2129,6 +2344,12 @@
               <button type="button" class="tool-btn" data-tool="stamp" title="Carimbos">
                 <svg class="ico" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9.5 16.5 14 18.2 21 12 17.3 5.8 21 7.5 14 2 9.5 9 9 12 2"/></svg>
                 Carimbo
+              </button>
+            </div>
+            <div class="stay-inside-wrap" id="stayInsideWrap" style="display:none;">
+              <button type="button" class="stay-inside-btn active" id="stayInsideBtn" aria-pressed="true" title="Trava o pincel dentro do contorno para não borrar">
+                <span class="stay-inside-dot"></span>
+                <span id="stayInsideLabel">Não sair da linha: ATIVO</span>
               </button>
             </div>
           </div>
@@ -2160,7 +2381,7 @@
           <div>
             <div class="panel-label">
               <span>Paleta (48 cores)</span>
-              <span class="active-color-chip"><span class="active-color-dot" id="activeColorDot"></span><span id="activeColorHex">#D95D39</span></span>
+              <span class="active-color-chip"><span class="active-color-dot" id="activeColorDot"></span><span id="activeColorHex" title="#D95D39">Terracota</span></span>
             </div>
             <div class="palette-grid" id="paletteGrid"></div>
           </div>
@@ -2229,6 +2450,18 @@
     </div>
   </div>
 
+  <!-- My Gallery Modal (Digital Fridge) -->
+  <div class="modal-backdrop" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="galleryModalTitle">
+    <div class="modal-card gallery-modal-card">
+      <button type="button" class="modal-close" id="galleryModalCloseBtn" aria-label="Fechar galeria">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+      <h3 id="galleryModalTitle">Minha Galeria — Geladeira Digital</h3>
+      <p class="modal-sub">Suas pinturas ficam salvas neste aparelho (até 12 obras) para rever ou baixar quando quiser.</p>
+      <div id="galleryModalContent"></div>
+    </div>
+  </div>
+
   <!-- Auto-Opening Clube do Caramelo Chat -->
   <div class="caramelo-chat" id="carameloChat" aria-live="polite">
     <div class="chat-panel" role="dialog" aria-label="Clube do Caramelo">
@@ -2288,6 +2521,98 @@
       // Caramelo / Skin / Earth / Neutrals
       '#6F4E37', '#A46534', '#C68642', '#F1C27D', '#23201D', '#6B6660', '#C4BEB5', '#FFFFFF'
     ];
+
+    const PALETTE_NAMES = {
+      '#B91C1C': 'Vermelho Escuro',
+      '#E03131': 'Vermelho Vivo',
+      '#FF5A5F': 'Vermelho Coral',
+      '#D95D39': 'Terracota',
+      '#F08C00': 'Laranja Forte',
+      '#FF9F1C': 'Laranja Alegre',
+      '#FFC078': 'Pêssego',
+      '#FFE3C2': 'Creme Claro',
+      '#C98A09': 'Ouro Queimado',
+      '#E5A424': 'Mostarda',
+      '#F59F00': 'Amarelo Ouro',
+      '#FFD43B': 'Amarelo Sol',
+      '#FFE066': 'Amarelo Claro',
+      '#FFF3BF': 'Amarelo Bebê',
+      '#D4A373': 'Areia',
+      '#FAEDCD': 'Baunilha',
+      '#2B580C': 'Verde Musgo',
+      '#3E734E': 'Verde Sálvia',
+      '#2F9E44': 'Verde Folha',
+      '#51CF66': 'Verde Vivo',
+      '#82C91E': 'Verde Limão',
+      '#94D82D': 'Verde Maçã',
+      '#B2F2BB': 'Verde Menta',
+      '#D8F5A2': 'Verde Pistache',
+      '#1864AB': 'Azul Marinho',
+      '#2B749B': 'Azul Petróleo',
+      '#1C7ED6': 'Azul Royal',
+      '#339AF0': 'Azul Céu',
+      '#22B8CF': 'Turquesa',
+      '#66D9E8': 'Azul Água',
+      '#A5D8FF': 'Azul Nuvem',
+      '#D0EBFF': 'Azul Bebê',
+      '#5F3DC4': 'Roxo Escuro',
+      '#7950F2': 'Violeta',
+      '#9775FA': 'Lavanda',
+      '#BE4BDB': 'Roxo Uva',
+      '#C85A77': 'Rosa Antigo',
+      '#F06595': 'Rosa Chiclete',
+      '#FAA2C1': 'Rosa Bebê',
+      '#F3D9FA': 'Lilás Claro',
+      '#6F4E37': 'Marrom Chocolate',
+      '#A46534': 'Marrom Canela',
+      '#C68642': 'Caramelo',
+      '#F1C27D': 'Bege Pele',
+      '#23201D': 'Preto Carvão',
+      '#6B6660': 'Cinza Pedra',
+      '#C4BEB5': 'Cinza Claro',
+      '#FFFFFF': 'Branco'
+    };
+
+    const GALLERY_KEY = 'pt_gallery_v1';
+    const MAX_GALLERY_ITEMS = 12;
+
+    function getColorName(hex) {
+      return PALETTE_NAMES[(hex || '').toUpperCase()] || hex;
+    }
+
+    function speakColor(hex) {
+      if (!state.sound || !state.voice) return;
+      try {
+        if (!('speechSynthesis' in window)) return;
+        const name = getColorName(hex);
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(name);
+        utt.lang = 'pt-BR';
+        utt.rate = 1.04;
+        utt.pitch = 1.12;
+        utt.volume = 0.85;
+        window.speechSynthesis.speak(utt);
+      } catch {}
+    }
+
+    function loadGallery() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(GALLERY_KEY) || '[]');
+        return Array.isArray(raw) ? raw : [];
+      } catch { return []; }
+    }
+
+    function saveGalleryList(list) {
+      try { localStorage.setItem(GALLERY_KEY, JSON.stringify(list)); return true; }
+      catch { return false; }
+    }
+
+    function updateGalleryBadge() {
+      const badge = $('galleryCountBadge');
+      if (!badge) return;
+      const n = loadGallery().length;
+      badge.textContent = n > 0 ? String(n) : '';
+    }
 
     const CAT_META = {
       'Todos':       { color: '#23201D' },
@@ -2873,7 +3198,12 @@
       size: 16,
       stamp: 'star',
       sound: true,
+      voice: true,
+      stayInside: true,
       zoom: 1,
+      panX: 0,
+      panY: 0,
+      panMode: false,
       hue: 0,
       undoStack: [],
       redoStack: [],
@@ -2922,6 +3252,34 @@
         osc.start();
         osc.stop(audioCtx.currentTime + dur);
       } catch {}
+    }
+
+    function playPop() {
+      if (!state.sound) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(240 + Math.random() * 80, now);
+        osc.frequency.exponentialRampToValueAtTime(580 + Math.random() * 140, now + 0.06);
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.095);
+      } catch {}
+    }
+
+    let lastSparkleSoundAt = 0;
+    function playSparkle() {
+      if (!state.sound) return;
+      const t = performance.now();
+      if (t - lastSparkleSoundAt < 110) return;
+      lastSparkleSoundAt = t;
+      chime(980 + Math.random() * 620, 0.055, 'triangle');
     }
 
     let toastTimer = null;
@@ -3181,6 +3539,9 @@
       state.undoStack = [];
       state.redoStack = [];
       state.zoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      state.panMode = false;
       state.rasterMask = null;
       state.rasterInkMask = null;
       resetClearButton();
@@ -3190,6 +3551,7 @@
       viewHome.classList.add('view-hidden');
       viewStudio.classList.remove('view-hidden');
       $('carameloChat')?.classList.remove('open');
+      $('carameloChat')?.classList.add('in-studio');
       window.scrollTo({ top: 0, behavior: 'instant' });
 
       $('studioTitle').textContent = d.name;
@@ -3233,6 +3595,7 @@
       viewStudio.classList.add('view-hidden');
       viewHome.classList.remove('view-hidden');
       brushCursor.classList.remove('visible');
+      $('carameloChat')?.classList.remove('in-studio');
       try { history.replaceState(null, '', '#inicio'); } catch {}
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -3391,7 +3754,7 @@
           if (prev.toLowerCase() === state.color.toLowerCase()) return;
           el.setAttribute('fill', state.color);
           pushHistory({ type: 'fill', el, prev, next: state.color });
-          chime(500 + Math.random() * 140, 0.06, 'triangle');
+          playPop();
         });
       });
     }
@@ -3405,22 +3768,26 @@
         b.type = 'button';
         b.className = 'swatch' + (state.color.toUpperCase() === hex.toUpperCase() ? ' active' : '');
         b.style.background = hex;
-        b.setAttribute('aria-label', `Cor ${hex}`);
-        b.title = hex;
+        const cname = getColorName(hex);
+        b.setAttribute('aria-label', `Cor ${cname}`);
+        b.title = `${cname} (${hex})`;
         b.onclick = () => {
           state.color = hex;
           if (state.tool === 'eraser') setTool('brush');
           document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
           b.classList.add('active');
           $('activeColorDot').style.background = hex;
-          $('activeColorHex').textContent = hex;
+          $('activeColorHex').textContent = cname;
+          $('activeColorHex').title = hex;
           updateCursorStyle();
           chime(580, 0.04);
+          speakColor(hex);
         };
         grid.appendChild(b);
       });
       $('activeColorDot').style.background = state.color;
-      $('activeColorHex').textContent = state.color;
+      $('activeColorHex').textContent = getColorName(state.color);
+      $('activeColorHex').title = state.color;
     }
 
     // Tools
@@ -3429,6 +3796,9 @@
       document.querySelectorAll('.tool-btn').forEach(b => b.classList.toggle('active', b.dataset.tool === tool));
       $('stampsRow').classList.toggle('visible', tool === 'stamp');
       $('sizesBlock').style.display = tool === 'bucket' ? 'none' : 'block';
+      const isStrokeTool = tool === 'brush' || tool === 'rainbow' || tool === 'glitter';
+      const siWrap = $('stayInsideWrap');
+      if (siWrap) siWrap.style.display = isStrokeTool ? 'block' : 'none';
 
       const isSvgBucket = state.drawing && state.drawing.type === 'svg' && tool === 'bucket';
       svgLayer.classList.toggle('bucket-mode', isSvgBucket);
@@ -3442,6 +3812,7 @@
       if (state.tool === 'bucket') { sz = 20; bg = state.color; }
       else if (state.tool === 'eraser') { sz = Math.max(16, state.size); bg = '#FFFFFF'; }
       else if (state.tool === 'rainbow') { bg = 'conic-gradient(#FF5A5F,#FFD43B,#51CF66,#339AF0,#9775FA,#FF5A5F)'; }
+      else if (state.tool === 'glitter') { bg = `radial-gradient(circle at 35% 35%, #FFFFFF 0%, #FFF3BF 25%, ${state.color} 72%)`; }
       else if (state.tool === 'stamp') { sz = 26; bg = state.color; }
       brushCursorRing.style.width = `${sz}px`;
       brushCursorRing.style.height = `${sz}px`;
@@ -3468,6 +3839,19 @@
         chime(620, 0.05);
       };
     });
+
+    const stayInsideBtn = $('stayInsideBtn');
+    const stayInsideLabel = $('stayInsideLabel');
+    if (stayInsideBtn) {
+      stayInsideBtn.onclick = () => {
+        state.stayInside = !state.stayInside;
+        stayInsideBtn.classList.toggle('active', state.stayInside);
+        stayInsideBtn.setAttribute('aria-pressed', String(state.stayInside));
+        stayInsideLabel.textContent = state.stayInside ? 'Não sair da linha: ATIVO' : 'Não sair da linha: Livre';
+        chime(state.stayInside ? 620 : 380, 0.05);
+        showToast(state.stayInside ? 'Trava ativada! O pincel não sai do contorno.' : 'Modo livre ativado!');
+      };
+    }
 
     // Pointer coordinate mapping into exact 800x600 paintCanvas space
     function getCanvasPt(e) {
@@ -3546,43 +3930,361 @@
       ctx.restore();
     }
 
+    // Offscreen buffers for fast clipped "Stay Inside the Lines" strokes
+    const clipCanvas = document.createElement('canvas');
+    clipCanvas.width = CANVAS_W;
+    clipCanvas.height = CANVAS_H;
+    const clipCtx = clipCanvas.getContext('2d');
+
+    const strokeCanvas = document.createElement('canvas');
+    strokeCanvas.width = CANVAS_W;
+    strokeCanvas.height = CANVAS_H;
+    const sctx = strokeCanvas.getContext('2d');
+
+    const baseCanvas = document.createElement('canvas');
+    baseCanvas.width = CANVAS_W;
+    baseCanvas.height = CANVAS_H;
+    const bctx = baseCanvas.getContext('2d');
+
+    function buildSvgPath2D(el) {
+      const tag = (el.tagName || '').toLowerCase();
+      const p = new Path2D();
+      if (tag === 'path') {
+        const d = el.getAttribute('d');
+        return d ? new Path2D(d) : null;
+      }
+      if (tag === 'circle') {
+        const cx = parseFloat(el.getAttribute('cx') || '0');
+        const cy = parseFloat(el.getAttribute('cy') || '0');
+        const r = parseFloat(el.getAttribute('r') || '0');
+        p.arc(cx, cy, r, 0, Math.PI * 2);
+        return p;
+      }
+      if (tag === 'ellipse') {
+        const cx = parseFloat(el.getAttribute('cx') || '0');
+        const cy = parseFloat(el.getAttribute('cy') || '0');
+        const rx = parseFloat(el.getAttribute('rx') || '0');
+        const ry = parseFloat(el.getAttribute('ry') || '0');
+        p.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        return p;
+      }
+      if (tag === 'rect') {
+        const x = parseFloat(el.getAttribute('x') || '0');
+        const y = parseFloat(el.getAttribute('y') || '0');
+        const w = parseFloat(el.getAttribute('width') || '0');
+        const h = parseFloat(el.getAttribute('height') || '0');
+        const rx = parseFloat(el.getAttribute('rx') || '0');
+        if (rx > 0 && p.roundRect) p.roundRect(x, y, w, h, rx);
+        else p.rect(x, y, w, h);
+        return p;
+      }
+      if (tag === 'polygon') {
+        const pts = (el.getAttribute('points') || '').trim().split(/[\s,]+/).map(Number);
+        if (pts.length >= 4) {
+          p.moveTo(pts[0], pts[1]);
+          for (let i = 2; i < pts.length - 1; i += 2) p.lineTo(pts[i], pts[i + 1]);
+          p.closePath();
+          return p;
+        }
+      }
+      return null;
+    }
+
+    function applySvgElementTransform(ctx, el) {
+      const tr = el.getAttribute('transform') || '';
+      if (!tr) return;
+      const m = tr.match(/rotate\(\s*([-\d.]+)(?:[\s,]+([-\d.]+)[\s,]+([-\d.]+))?\s*\)/);
+      if (m) {
+        const deg = parseFloat(m[1]) || 0;
+        const cx = parseFloat(m[2] || '0');
+        const cy = parseFloat(m[3] || '0');
+        ctx.translate(cx, cy);
+        ctx.rotate((deg * Math.PI) / 180);
+        ctx.translate(-cx, -cy);
+      }
+    }
+
+    function buildSvgRegionClip(clientPt, canvasPt) {
+      const els = [...svgLayer.querySelectorAll('[data-fill]')];
+      if (!els.length) return false;
+      // Pick topmost [data-fill] element containing canvasPt
+      for (let i = els.length - 1; i >= 0; i--) {
+        const el = els[i];
+        const path = buildSvgPath2D(el);
+        if (!path) continue;
+        clipCtx.save();
+        clipCtx.setTransform(1, 0, 0, 1, 0, 0);
+        applySvgElementTransform(clipCtx, el);
+        const inside = clipCtx.isPointInPath(path, canvasPt.x, canvasPt.y);
+        clipCtx.restore();
+        if (inside) {
+          clipCtx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          clipCtx.save();
+          applySvgElementTransform(clipCtx, el);
+          clipCtx.fillStyle = '#000000';
+          clipCtx.fill(path);
+          clipCtx.restore();
+          return true;
+        }
+      }
+      return false;
+    }
+
+    function buildRasterRegionClip(startX, startY) {
+      if (!state.rasterMask) return false;
+      const sx = Math.floor(startX);
+      const sy = Math.floor(startY);
+      if (sx < 0 || sy < 0 || sx >= CANVAS_W || sy >= CANVAS_H) return false;
+      const mask = state.rasterMask;
+      if (mask[sy * CANVAS_W + sx] === 1) return false;
+
+      const visited = new Uint8Array(CANVAS_W * CANVAS_H);
+      const stack = [sx, sy];
+      while (stack.length > 0) {
+        const y = stack.pop();
+        let x = stack.pop();
+        while (x > 0 && !visited[y * CANVAS_W + (x - 1)] && mask[y * CANVAS_W + (x - 1)] === 0) x--;
+        let spanUp = false, spanDown = false;
+        while (x < CANVAS_W) {
+          const p = y * CANVAS_W + x;
+          if (visited[p] || mask[p] === 1) break;
+          visited[p] = 1;
+          if (y > 0) {
+            const up = p - CANVAS_W;
+            if (!visited[up] && mask[up] === 0) {
+              if (!spanUp) { stack.push(x, y - 1); spanUp = true; }
+            } else spanUp = false;
+          }
+          if (y < CANVAS_H - 1) {
+            const dn = p + CANVAS_W;
+            if (!visited[dn] && mask[dn] === 0) {
+              if (!spanDown) { stack.push(x, y + 1); spanDown = true; }
+            } else spanDown = false;
+          }
+          x++;
+        }
+      }
+
+      const img = clipCtx.createImageData(CANVAS_W, CANVAS_H);
+      const out = img.data;
+      const ink = state.rasterInkMask || mask;
+      for (let y = 0; y < CANVAS_H; y++) {
+        for (let x = 0; x < CANVAS_W; x++) {
+          const p = y * CANVAS_W + x;
+          let inside = visited[p] === 1;
+          if (!inside && ink[p] === 1 && x > 0 && x < CANVAS_W - 1 && y > 0 && y < CANVAS_H - 1) {
+            if (visited[p - 1] || visited[p + 1] || visited[p - CANVAS_W] || visited[p + CANVAS_W]) inside = true;
+          }
+          if (inside) {
+            out[p * 4 + 3] = 255;
+          }
+        }
+      }
+      clipCtx.putImageData(img, 0, 0);
+      return true;
+    }
+
+    function drawFourPointStar(ctx, x, y, r, fill) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.fillStyle = fill;
+      ctx.beginPath();
+      ctx.moveTo(0, -r);
+      ctx.quadraticCurveTo(0, 0, r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, r);
+      ctx.quadraticCurveTo(0, 0, -r, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -r);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     // Canvas Pointer Drawing
     let isDrawing = false;
     let lastPt = null;
     let strokeBefore = null;
+    let hasRegionClip = false;
 
-    function drawStroke(from, to) {
-      pctx.save();
-      pctx.lineCap = 'round';
-      pctx.lineJoin = 'round';
-      pctx.lineWidth = state.size * 1.15;
+    function drawStrokeOnCtx(ctx, from, to) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = state.size * 1.15;
 
       if (state.tool === 'eraser') {
         if (state.drawing.type === 'raster') {
-          pctx.globalCompositeOperation = 'source-over';
-          pctx.strokeStyle = '#FFFFFF';
+          ctx.globalCompositeOperation = 'source-over';
+          ctx.strokeStyle = '#FFFFFF';
         } else {
-          pctx.globalCompositeOperation = 'destination-out';
-          pctx.strokeStyle = 'rgba(0,0,0,1)';
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.strokeStyle = 'rgba(0,0,0,1)';
         }
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
       } else if (state.tool === 'rainbow') {
-        pctx.globalCompositeOperation = 'source-over';
+        ctx.globalCompositeOperation = 'source-over';
         state.hue = (state.hue + 6) % 360;
-        pctx.strokeStyle = `hsl(${state.hue}, 82%, 52%)`;
-      } else {
-        pctx.globalCompositeOperation = 'source-over';
-        pctx.strokeStyle = state.color;
-      }
+        ctx.strokeStyle = `hsl(${state.hue}, 82%, 52%)`;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      } else if (state.tool === 'glitter') {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 0.42;
+        ctx.strokeStyle = state.color;
+        ctx.lineWidth = state.size * 1.35;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
 
-      pctx.beginPath();
-      pctx.moveTo(from.x, from.y);
-      pctx.lineTo(to.x, to.y);
-      pctx.stroke();
-      pctx.restore();
+        const dist = Math.hypot(to.x - from.x, to.y - from.y);
+        const steps = Math.max(1, Math.min(8, Math.ceil(dist / 6)));
+        const sparkleCols = ['#FFFFFF', '#FFF3BF', '#FFD43B', state.color];
+        for (let s = 0; s < steps; s++) {
+          const t = steps === 1 ? 1 : s / steps;
+          const bx = from.x + (to.x - from.x) * t;
+          const by = from.y + (to.y - from.y) * t;
+          const spread = state.size * 0.95;
+          for (let k = 0; k < 3; k++) {
+            const ang = Math.random() * Math.PI * 2;
+            const rad = Math.random() * spread;
+            const px = bx + Math.cos(ang) * rad;
+            const py = by + Math.sin(ang) * rad;
+            const col = sparkleCols[Math.floor(Math.random() * sparkleCols.length)];
+            if (Math.random() < 0.28) {
+              drawFourPointStar(ctx, px, py, 3 + Math.random() * Math.max(3, state.size * 0.24), col);
+            } else {
+              ctx.fillStyle = col;
+              ctx.beginPath();
+              ctx.arc(px, py, 1.3 + Math.random() * 2.1, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+        playSparkle();
+      } else {
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = state.color;
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      }
+      ctx.restore();
     }
+
+    function compositeClippedStroke() {
+      // Mask strokeCanvas strictly to clipCanvas region, then layer onto baseCanvas
+      const tmp = document.createElement('canvas');
+      tmp.width = CANVAS_W;
+      tmp.height = CANVAS_H;
+      const tctx = tmp.getContext('2d');
+      tctx.drawImage(strokeCanvas, 0, 0);
+      tctx.globalCompositeOperation = 'destination-in';
+      tctx.drawImage(clipCanvas, 0, 0);
+      pctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+      pctx.drawImage(baseCanvas, 0, 0);
+      pctx.drawImage(tmp, 0, 0);
+    }
+
+    function drawStroke(from, to) {
+      if (hasRegionClip) {
+        drawStrokeOnCtx(sctx, from, to);
+        compositeClippedStroke();
+      } else {
+        drawStrokeOnCtx(pctx, from, to);
+      }
+    }
+
+    // Touch pinch-zoom & pan tracking
+    const activeTouches = new Map();
+    let pinchStart = null;
+    let isPanning = false;
+    let panStart = null;
+
+    function clampPan() {
+      const vr = viewport.getBoundingClientRect();
+      const maxX = Math.max(0, (vr.width * (state.zoom - 1)) / 2 + 24);
+      const maxY = Math.max(0, (vr.height * (state.zoom - 1)) / 2 + 24);
+      state.panX = Math.max(-maxX, Math.min(maxX, state.panX));
+      state.panY = Math.max(-maxY, Math.min(maxY, state.panY));
+    }
+
+    viewport.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.zoom-pill')) return;
+      if (e.pointerType === 'touch') {
+        activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeTouches.size === 2) {
+          if (isDrawing) finishStroke();
+          const pts = [...activeTouches.values()];
+          pinchStart = {
+            dist: Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y),
+            midX: (pts[0].x + pts[1].x) / 2,
+            midY: (pts[0].y + pts[1].y) / 2,
+            zoom: state.zoom,
+            panX: state.panX,
+            panY: state.panY
+          };
+          zoomInner.classList.add('is-dragging');
+          return;
+        }
+      }
+      if (state.panMode && state.zoom > 1) {
+        isPanning = true;
+        panStart = { x: e.clientX, y: e.clientY, panX: state.panX, panY: state.panY };
+        viewport.classList.add('pan-dragging');
+        zoomInner.classList.add('is-dragging');
+        viewport.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      }
+    });
+
+    viewport.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' && activeTouches.has(e.pointerId)) {
+        activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeTouches.size === 2 && pinchStart) {
+          const pts = [...activeTouches.values()];
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          state.zoom = Math.max(1, Math.min(2.5, +(pinchStart.zoom * (dist / Math.max(1, pinchStart.dist))).toFixed(2)));
+          state.panX = pinchStart.panX + (midX - pinchStart.midX);
+          state.panY = pinchStart.panY + (midY - pinchStart.midY);
+          clampPan();
+          applyZoom();
+          return;
+        }
+      }
+      if (isPanning && panStart) {
+        state.panX = panStart.panX + (e.clientX - panStart.x);
+        state.panY = panStart.panY + (e.clientY - panStart.y);
+        clampPan();
+        applyZoom();
+      }
+    });
+
+    function endPanOrPinch(e) {
+      if (e.pointerType === 'touch') activeTouches.delete(e.pointerId);
+      if (activeTouches.size < 2) pinchStart = null;
+      if (isPanning) {
+        isPanning = false;
+        panStart = null;
+        viewport.classList.remove('pan-dragging');
+      }
+      zoomInner.classList.remove('is-dragging');
+    }
+    viewport.addEventListener('pointerup', endPanOrPinch);
+    viewport.addEventListener('pointercancel', endPanOrPinch);
 
     paintCanvas.addEventListener('pointerdown', (e) => {
       if (!state.drawing) return;
+      if (state.panMode && state.zoom > 1) return;
+      if (activeTouches.size >= 2) return;
       const pt = getCanvasPt(e);
 
       // Raster flood-fill
@@ -3592,7 +4294,7 @@
         if (changed) {
           const after = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
           pushHistory({ type: 'canvas', before, after });
-          chime(500 + Math.random() * 140, 0.06, 'triangle');
+          playPop();
         }
         return;
       }
@@ -3610,6 +4312,22 @@
         return;
       }
 
+      // Check Stay-Inside-the-Lines clipping for brush/rainbow/glitter
+      hasRegionClip = false;
+      const isStrokeTool = state.tool === 'brush' || state.tool === 'rainbow' || state.tool === 'glitter';
+      if (state.stayInside && isStrokeTool) {
+        if (state.drawing.type === 'raster') {
+          hasRegionClip = buildRasterRegionClip(pt.x, pt.y);
+        } else {
+          hasRegionClip = buildSvgRegionClip(e, pt);
+        }
+        if (hasRegionClip) {
+          bctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+          bctx.drawImage(paintCanvas, 0, 0);
+          sctx.clearRect(0, 0, CANVAS_W, CANVAS_H);
+        }
+      }
+
       isDrawing = true;
       lastPt = pt;
       paintCanvas.setPointerCapture(e.pointerId);
@@ -3617,7 +4335,7 @@
     });
 
     paintCanvas.addEventListener('pointermove', (e) => {
-      if (!isDrawing) return;
+      if (!isDrawing || isPanning || activeTouches.size >= 2) return;
       const pt = getCanvasPt(e);
       drawStroke(lastPt, pt);
       lastPt = pt;
@@ -3627,6 +4345,7 @@
       if (!isDrawing) return;
       isDrawing = false;
       lastPt = null;
+      hasRegionClip = false;
       if (strokeBefore) {
         const after = pctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
         pushHistory({ type: 'canvas', before: strokeBefore, after });
@@ -3669,13 +4388,46 @@
       showToast('Folha limpinha! Pronto para pintar de novo.');
     };
 
-    // Zoom
+    // Zoom & Pan
     function applyZoom() {
-      zoomInner.style.transform = `scale(${state.zoom})`;
+      if (state.zoom <= 1) {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        state.panMode = false;
+      }
+      clampPan();
+      zoomInner.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
       $('zoomVal').textContent = `${Math.round(state.zoom * 100)}%`;
+      const showPan = state.zoom > 1;
+      const panBtn = $('panToggleBtn');
+      const panSep = $('panSep');
+      if (panBtn && panSep) {
+        panBtn.style.display = showPan ? 'grid' : 'none';
+        panSep.style.display = showPan ? 'block' : 'none';
+        panBtn.classList.toggle('is-active', state.panMode && showPan);
+      }
+      viewport.classList.toggle('pan-ready', state.panMode && showPan);
     }
-    $('zoomInBtn').onclick = () => { state.zoom = Math.min(2, +(state.zoom + 0.25).toFixed(2)); applyZoom(); };
-    $('zoomOutBtn').onclick = () => { state.zoom = Math.max(1, +(state.zoom - 0.25).toFixed(2)); applyZoom(); };
+    $('zoomInBtn').onclick = () => {
+      state.zoom = Math.min(2.5, +(state.zoom + 0.25).toFixed(2));
+      applyZoom();
+    };
+    $('zoomOutBtn').onclick = () => {
+      state.zoom = Math.max(1, +(state.zoom - 0.25).toFixed(2));
+      applyZoom();
+    };
+    $('zoomVal').onclick = () => {
+      state.zoom = 1; state.panX = 0; state.panY = 0; state.panMode = false;
+      applyZoom();
+      showToast('Zoom voltou para 100%');
+    };
+    $('panToggleBtn').onclick = () => {
+      if (state.zoom <= 1) return;
+      state.panMode = !state.panMode;
+      applyZoom();
+      showToast(state.panMode ? 'Arraste para mover a folha!' : 'Modo pintura ativado!');
+    };
 
     // Reference Guide Lightbox
     $('refToggleBtn').onclick = openRefModal;
@@ -3712,7 +4464,7 @@
       }
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { closeUnlockModal(); closeRefModal(); }
+      if (e.key === 'Escape') { closeUnlockModal(); closeRefModal(); closeGalleryModal(); }
     });
 
     // Fullscreen
@@ -3720,6 +4472,20 @@
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
       else $('stageCard').requestFullscreen?.().catch(() => {});
     };
+
+    // Voice toggle (educational color names)
+    const voiceBtn = $('voiceBtn');
+    if (voiceBtn) {
+      voiceBtn.onclick = () => {
+        state.voice = !state.voice;
+        voiceBtn.classList.toggle('is-off', !state.voice);
+        voiceBtn.setAttribute('aria-pressed', String(state.voice));
+        if (!state.voice && 'speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch {}
+        }
+        showToast(state.voice ? 'Voz das cores ligada!' : 'Voz das cores desligada');
+      };
+    }
 
     // Sound toggle
     $('soundBtn').onclick = () => {
@@ -3808,31 +4574,13 @@
       tick();
     }
 
-    $('finishBtn').onclick = () => {
-      fireConfetti();
-      chime(523, 0.12);
-      setTimeout(() => chime(659, 0.12), 110);
-      setTimeout(() => chime(784, 0.2), 220);
-      showToast('Parabéns! Sua obra de arte ficou incrível!');
-    };
-
-    // High-Res PNG Export (1600x1200)
-    $('downloadBtn').onclick = () => {
-      const W = 1600, H = 1200;
+    function renderCompositeCanvas(W, H, cb) {
+      if (!state.drawing) return;
       const out = document.createElement('canvas');
       out.width = W; out.height = H;
       const octx = out.getContext('2d');
       octx.fillStyle = '#FFFFFF';
       octx.fillRect(0, 0, W, H);
-
-      const finish = () => {
-        const a = document.createElement('a');
-        a.download = `pequeno-traco-${state.drawing.id}.png`;
-        a.href = out.toDataURL('image/png');
-        a.click();
-        chime(660, 0.09);
-        showToast('Desenho salvo em PNG!');
-      };
 
       if (state.drawing.type === 'svg') {
         const svgEl = svgLayer.querySelector('svg');
@@ -3844,7 +4592,7 @@
           octx.drawImage(img, 0, 0, W, H);
           octx.drawImage(paintCanvas, 0, 0, W, H);
           URL.revokeObjectURL(url);
-          finish();
+          cb(out);
         };
         img.src = url;
       } else {
@@ -3854,8 +4602,122 @@
           octx.drawImage(state.rasterImg, 0, 0, W, H);
           octx.globalCompositeOperation = 'source-over';
         }
-        finish();
+        cb(out);
       }
+    }
+
+    function saveCurrentToGallery(silent = false) {
+      if (!state.drawing) return;
+      renderCompositeCanvas(480, 360, (canvas) => {
+        let thumb = '';
+        try { thumb = canvas.toDataURL('image/jpeg', 0.82); } catch { return; }
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' +
+                        now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+        const list = loadGallery();
+        list.unshift({
+          id: 'g_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+          drawingId: state.drawing.id,
+          name: state.drawing.name,
+          date: dateStr,
+          thumb
+        });
+        while (list.length > MAX_GALLERY_ITEMS) list.pop();
+        if (!saveGalleryList(list)) {
+          // Retry trimming older entries if quota full
+          while (list.length > 3 && !saveGalleryList(list)) list.pop();
+        }
+        updateGalleryBadge();
+        if (!silent) {
+          chime(660, 0.08);
+          showToast('Obra salva na Minha Galeria!');
+        }
+      });
+    }
+
+    function renderGalleryModal() {
+      const container = $('galleryModalContent');
+      if (!container) return;
+      const list = loadGallery();
+      if (!list.length) {
+        container.innerHTML = `<div class="gallery-empty">
+          <strong>Sua geladeira digital ainda está vazia</strong>
+          <p>Pinte um desenho e clique em <strong>Salvar na Galeria</strong> ou <strong>Terminei!</strong> para guardar suas obras aqui.</p>
+        </div>`;
+        return;
+      }
+      container.innerHTML = '';
+      const grid = document.createElement('div');
+      grid.className = 'gallery-grid';
+      list.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'gallery-item';
+        card.innerHTML = `
+          <img class="gallery-thumb" src="${item.thumb}" alt="${item.name}" />
+          <div class="gallery-item-title">${item.name}</div>
+          <div class="gallery-item-date">Salvo em ${item.date}</div>
+          <div class="gallery-item-actions">
+            <button type="button" class="btn btn-secondary btn-sm" data-gal-act="repaint">Pintar</button>
+            <button type="button" class="btn btn-primary btn-sm" data-gal-act="download">Baixar</button>
+            <button type="button" class="btn btn-ghost btn-sm gallery-del-btn" data-gal-act="delete" title="Excluir" aria-label="Excluir">✕</button>
+          </div>`;
+        card.querySelector('[data-gal-act="repaint"]').onclick = () => {
+          closeGalleryModal();
+          openStudio(item.drawingId);
+        };
+        card.querySelector('[data-gal-act="download"]').onclick = () => {
+          const a = document.createElement('a');
+          a.download = `pequeno-traco-galeria-${item.drawingId}.jpg`;
+          a.href = item.thumb;
+          a.click();
+          chime(660, 0.07);
+          showToast('Imagem baixada!');
+        };
+        card.querySelector('[data-gal-act="delete"]').onclick = () => {
+          const updated = loadGallery().filter(x => x.id !== item.id);
+          saveGalleryList(updated);
+          updateGalleryBadge();
+          renderGalleryModal();
+          chime(320, 0.06);
+        };
+        grid.appendChild(card);
+      });
+      container.appendChild(grid);
+    }
+
+    function openGalleryModal() {
+      renderGalleryModal();
+      $('galleryModal').classList.add('open');
+      chime(560, 0.05);
+    }
+    function closeGalleryModal() {
+      $('galleryModal').classList.remove('open');
+    }
+
+    $('headerGalleryBtn').onclick = openGalleryModal;
+    $('galleryModalCloseBtn').onclick = closeGalleryModal;
+    $('galleryModal').addEventListener('click', (e) => { if (e.target.id === 'galleryModal') closeGalleryModal(); });
+    $('saveGalleryBtn').onclick = () => saveCurrentToGallery(false);
+
+    $('finishBtn').onclick = () => {
+      fireConfetti();
+      chime(523, 0.12);
+      setTimeout(() => chime(659, 0.12), 110);
+      setTimeout(() => chime(784, 0.2), 220);
+      saveCurrentToGallery(true);
+      showToast('Parabéns! Obra salva na Minha Galeria!');
+    };
+
+    // High-Res PNG Export (1600x1200)
+    $('downloadBtn').onclick = () => {
+      renderCompositeCanvas(1600, 1200, (out) => {
+        const a = document.createElement('a');
+        a.download = `pequeno-traco-${state.drawing.id}.png`;
+        a.href = out.toDataURL('image/png');
+        a.click();
+        chime(660, 0.09);
+        showToast('Desenho salvo em PNG!');
+      });
     };
 
     // v3: Preload kit mockup so modals never flash blank
@@ -3900,12 +4762,17 @@
     renderCats();
     renderCards();
     renderPalette();
+    updateGalleryBadge();
 
-    const hash = decodeURIComponent(location.hash || '');
-    if (hash.startsWith('#pintar=')) {
-      const id = hash.slice('#pintar='.length);
-      if (DRAWINGS.some(d => d.id === id)) openStudio(id, false);
+    function openFromHash() {
+      const hash = decodeURIComponent(location.hash || '');
+      if (hash.startsWith('#pintar=')) {
+        const id = hash.slice('#pintar='.length);
+        if (DRAWINGS.some(d => d.id === id)) openStudio(id, false);
+      }
     }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
   })();
   </script>
 </body>
